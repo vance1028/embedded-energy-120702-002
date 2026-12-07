@@ -1,0 +1,15 @@
+{
+  "ram": 64,
+  "flash": 64,
+  "page": 16,
+  "regs": {
+    "active": 0,
+    "layout": 1,
+    "power": 1,
+    "board": 17
+  },
+  "clear": [],
+  "sector": 32,
+  "storageType": "eeprom",
+  "retainRamBytes": 0
+}

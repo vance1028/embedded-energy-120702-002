@@ -1,0 +1,59 @@
+{
+  "storageType": "eeprom",
+  "endurance": [
+    0,
+    18,
+    14,
+    1
+  ],
+  "schema": {
+    "1": {
+      "pages": 1,
+      "q": 8
+    },
+    "2": {
+      "pages": 2,
+      "q": 12
+    }
+  },
+  "oldMeasurements": [
+    {
+      "id": 17,
+      "board": 17,
+      "layout": 1,
+      "temperature": 22,
+      "raw": [
+        4096,
+        4224
+      ],
+      "reportAt": 29
+    }
+  ],
+  "compatibility": {
+    "old": [
+      1
+    ],
+    "new": [
+      1,
+      2
+    ]
+  },
+  "newCoefficients": [
+    [
+      20,
+      18,
+      14,
+      10
+    ],
+    [
+      6,
+      7,
+      4,
+      9
+    ]
+  ],
+  "window": [
+    18,
+    53
+  ]
+}

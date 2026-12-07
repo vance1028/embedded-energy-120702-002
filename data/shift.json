@@ -1,0 +1,86 @@
+{
+  "events": [
+    {
+      "at": 4,
+      "device": "boot",
+      "fields": {
+        "active": 0,
+        "layout": 1
+      }
+    },
+    {
+      "at": 11,
+      "device": "eeprom",
+      "fields": {
+        "page": 1,
+        "written": 7,
+        "power": 0
+      }
+    },
+    {
+      "at": 17,
+      "device": "boot",
+      "fields": {
+        "active": 0,
+        "layout": 1
+      }
+    },
+    {
+      "at": 22,
+      "device": "measurement",
+      "fields": {
+        "id": 17,
+        "temperature": 22,
+        "raw": [
+          4100,
+          4200
+        ]
+      }
+    },
+    {
+      "at": 33,
+      "device": "receiver",
+      "fields": {
+        "id": 17,
+        "receivedCoefficients": false
+      }
+    },
+    {
+      "at": 41,
+      "device": "eeprom",
+      "fields": {
+        "page": 2,
+        "written": 16
+      }
+    },
+    {
+      "at": 49,
+      "device": "boot",
+      "fields": {
+        "active": 2,
+        "layout": 2
+      }
+    }
+  ],
+  "requests": [
+    {
+      "id": "old-report",
+      "at": 16,
+      "measurement": 17,
+      "requiresHistorical": true
+    },
+    {
+      "id": "new-cal",
+      "at": 19,
+      "layout": 2,
+      "deadline": 53
+    },
+    {
+      "id": "fresh",
+      "at": 44,
+      "board": 17,
+      "temperature": 41,
+      "requiresPiecewise": true
+    }
+  ]
+}
