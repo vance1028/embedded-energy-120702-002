@@ -1,0 +1,537 @@
+{
+  "ok": true,
+  "kind": "conflict-demo",
+  "descriptorId": "board-17",
+  "label": "板17：旧报告待交 + 新分段系数到工作站的迁移办理 · 页面冲突实证",
+  "steps": [
+    {
+      "n": 1,
+      "phase": "conflict-copy",
+      "title": "完整旧表副本写入 P3（与 P0 旧页逐字节一致），剩余擦写次数耗尽",
+      "copyPage": 3,
+      "oldPageSha256": "11e30ecdb8d5f6c39bee55c15325da656fd8d5e826df0038d66515aaeb1470bd",
+      "copySha256": "11e30ecdb8d5f6c39bee55c15325da656fd8d5e826df0038d66515aaeb1470bd",
+      "wear": [
+        [
+          3,
+          1
+        ]
+      ],
+      "planner": {
+        "copyPage": 3,
+        "copyTarget": {
+          "page": 3,
+          "status": "valid-legacy",
+          "remainingBefore": 0
+        },
+        "inventoryAfterCopy": [
+          {
+            "page": 0,
+            "status": "valid-legacy",
+            "remainingCycles": 0
+          },
+          {
+            "page": 1,
+            "status": "invalid",
+            "remainingCycles": 18
+          },
+          {
+            "page": 2,
+            "status": "blank",
+            "remainingCycles": 14
+          },
+          {
+            "page": 3,
+            "status": "valid-legacy-copy",
+            "remainingCycles": 0
+          }
+        ],
+        "planAfterCopy": {
+          "feasible": false,
+          "allocations": [
+            {
+              "segment": 0,
+              "page": 2,
+              "action": "program-blank-page",
+              "programOps": 1,
+              "remainingBefore": 14
+            }
+          ],
+          "conflicts": [
+            {
+              "segment": 1,
+              "page": 3,
+              "reason": "endurance-budget-exhausted",
+              "remainingCycles": 0,
+              "opsNeeded": 1
+            }
+          ],
+          "statement": "新表仅能落实 1/2 段；冲突：段1@P3:endurance-budget-exhausted"
+        },
+        "blocked": true,
+        "statement": "完整旧表副本保存到 P3 后，新表另一段系数无可用页：新表仅能落实 1/2 段；冲突：段1@P3:endurance-budget-exhausted"
+      }
+    },
+    {
+      "n": 2,
+      "phase": "conflict-boot",
+      "title": "仅收到新表一段即重启：段集合不完整，启动选择回退旧布局",
+      "bootId": 2,
+      "selection": {
+        "selected": "v1",
+        "layout": 1,
+        "generation": 2,
+        "board": 17,
+        "activeSegments": 0,
+        "sourcePages": [
+          0
+        ],
+        "incompleteV2": [
+          {
+            "board": 17,
+            "generation": 3,
+            "missing": [
+              1
+            ],
+            "pages": [
+              2
+            ]
+          }
+        ],
+        "rejected": [
+          {
+            "choice": "v2",
+            "board": 17,
+            "generation": 3,
+            "reason": "incomplete-segments-missing-1",
+            "pages": [
+              2
+            ]
+          },
+          {
+            "choice": "v2",
+            "page": 1,
+            "reason": "invalid-or-partial-frame:crc-mismatch+bad-segment-count+segment-index-out-of-range+bad-temperature-range+bad-precision-class+bad-flags",
+            "header": {
+              "board": 17,
+              "layout": 2,
+              "generation": 3,
+              "coeffs": [
+                20,
+                18,
+                14,
+                10
+              ]
+            }
+          }
+        ]
+      },
+      "registerReadback": {
+        "layout": 1,
+        "active": 0,
+        "board": 17
+      },
+      "v2Groups": [
+        {
+          "generation": 3,
+          "complete": false,
+          "missing": [
+            1
+          ],
+          "pages": [
+            2
+          ]
+        }
+      ],
+      "conclusion": "“仅余的一页若保存完整旧表副本，就暂时不能接收新表另一段系数”在真实字节与上电选择下成立"
+    }
+  ],
+  "checks": [
+    {
+      "name": "conflict-initial-v1",
+      "ok": true,
+      "detail": {
+        "selected": "v1",
+        "layout": 1,
+        "generation": 2,
+        "board": 17,
+        "activeSegments": 0,
+        "sourcePages": [
+          0
+        ],
+        "incompleteV2": [],
+        "rejected": [
+          {
+            "choice": "v2",
+            "page": 1,
+            "reason": "invalid-or-partial-frame:crc-mismatch+bad-segment-count+segment-index-out-of-range+bad-temperature-range+bad-precision-class+bad-flags",
+            "header": {
+              "board": 17,
+              "layout": 2,
+              "generation": 3,
+              "coeffs": [
+                20,
+                18,
+                14,
+                10
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "old-copy-write-ok",
+      "ok": true,
+      "detail": {
+        "id": 4,
+        "boot": 1,
+        "tick": 0,
+        "ok": true,
+        "written": 16,
+        "powered": true
+      }
+    },
+    {
+      "name": "old-copy-byte-identical",
+      "ok": true,
+      "detail": {
+        "copyPage": 3
+      }
+    },
+    {
+      "name": "copy-page-consumed-last-cycle",
+      "ok": true,
+      "detail": {
+        "wear": [
+          [
+            3,
+            1
+          ]
+        ],
+        "endurance": [
+          0,
+          18,
+          14,
+          1
+        ]
+      }
+    },
+    {
+      "name": "conflict-planner-blocks-second-segment",
+      "ok": true,
+      "detail": {
+        "copyPage": 3,
+        "copyTarget": {
+          "page": 3,
+          "status": "valid-legacy",
+          "remainingBefore": 0
+        },
+        "inventoryAfterCopy": [
+          {
+            "page": 0,
+            "status": "valid-legacy",
+            "remainingCycles": 0
+          },
+          {
+            "page": 1,
+            "status": "invalid",
+            "remainingCycles": 18
+          },
+          {
+            "page": 2,
+            "status": "blank",
+            "remainingCycles": 14
+          },
+          {
+            "page": 3,
+            "status": "valid-legacy-copy",
+            "remainingCycles": 0
+          }
+        ],
+        "planAfterCopy": {
+          "feasible": false,
+          "allocations": [
+            {
+              "segment": 0,
+              "page": 2,
+              "action": "program-blank-page",
+              "programOps": 1,
+              "remainingBefore": 14
+            }
+          ],
+          "conflicts": [
+            {
+              "segment": 1,
+              "page": 3,
+              "reason": "endurance-budget-exhausted",
+              "remainingCycles": 0,
+              "opsNeeded": 1
+            }
+          ],
+          "statement": "新表仅能落实 1/2 段；冲突：段1@P3:endurance-budget-exhausted"
+        },
+        "blocked": true,
+        "statement": "完整旧表副本保存到 P3 后，新表另一段系数无可用页：新表仅能落实 1/2 段；冲突：段1@P3:endurance-budget-exhausted"
+      }
+    },
+    {
+      "name": "segment0-written",
+      "ok": true,
+      "detail": {
+        "id": 8,
+        "boot": 1,
+        "tick": 0,
+        "ok": true,
+        "written": 16,
+        "powered": true
+      }
+    },
+    {
+      "name": "conflict-boot-falls-back-v1",
+      "ok": true,
+      "detail": {
+        "selected": "v1",
+        "layout": 1,
+        "generation": 2,
+        "board": 17,
+        "activeSegments": 0,
+        "sourcePages": [
+          0
+        ],
+        "incompleteV2": [
+          {
+            "board": 17,
+            "generation": 3,
+            "missing": [
+              1
+            ],
+            "pages": [
+              2
+            ]
+          }
+        ],
+        "rejected": [
+          {
+            "choice": "v2",
+            "board": 17,
+            "generation": 3,
+            "reason": "incomplete-segments-missing-1",
+            "pages": [
+              2
+            ]
+          },
+          {
+            "choice": "v2",
+            "page": 1,
+            "reason": "invalid-or-partial-frame:crc-mismatch+bad-segment-count+segment-index-out-of-range+bad-temperature-range+bad-precision-class+bad-flags",
+            "header": {
+              "board": 17,
+              "layout": 2,
+              "generation": 3,
+              "coeffs": [
+                20,
+                18,
+                14,
+                10
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "conflict-registers-v1",
+      "ok": true,
+      "detail": {
+        "layout": 1,
+        "active": 0,
+        "board": 17
+      }
+    },
+    {
+      "name": "conflict-v2-missing-segment-1",
+      "ok": true,
+      "detail": [
+        {
+          "generation": 3,
+          "complete": false,
+          "missing": [
+            1
+          ],
+          "pages": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "name": "conflict-ledger-valid",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "outDir": "/workspace/output/conflict-board17",
+  "boardSpec": {
+    "ram": 64,
+    "flash": 64,
+    "page": 16,
+    "sector": 32,
+    "storageType": "eeprom",
+    "regs": {
+      "active": 0,
+      "layout": 1,
+      "power": 1,
+      "board": 17
+    }
+  },
+  "contractSummary": {
+    "endurance": [
+      0,
+      18,
+      14,
+      1
+    ],
+    "schema": {
+      "1": {
+        "pages": 1,
+        "q": 8
+      },
+      "2": {
+        "pages": 2,
+        "q": 12
+      }
+    },
+    "window": [
+      18,
+      53
+    ]
+  },
+  "ledgerVerify": {
+    "ok": true,
+    "count": 2,
+    "errors": []
+  },
+  "evidence": {
+    "oldPage": 0,
+    "oldPageSha256": "11e30ecdb8d5f6c39bee55c15325da656fd8d5e826df0038d66515aaeb1470bd",
+    "copyPage": 3,
+    "copyReadbackSha256": "11e30ecdb8d5f6c39bee55c15325da656fd8d5e826df0038d66515aaeb1470bd",
+    "wearAfterCopy": [
+      [
+        3,
+        1
+      ]
+    ],
+    "plannerEvaluation": {
+      "copyPage": 3,
+      "copyTarget": {
+        "page": 3,
+        "status": "valid-legacy",
+        "remainingBefore": 0
+      },
+      "inventoryAfterCopy": [
+        {
+          "page": 0,
+          "status": "valid-legacy",
+          "remainingCycles": 0
+        },
+        {
+          "page": 1,
+          "status": "invalid",
+          "remainingCycles": 18
+        },
+        {
+          "page": 2,
+          "status": "blank",
+          "remainingCycles": 14
+        },
+        {
+          "page": 3,
+          "status": "valid-legacy-copy",
+          "remainingCycles": 0
+        }
+      ],
+      "planAfterCopy": {
+        "feasible": false,
+        "allocations": [
+          {
+            "segment": 0,
+            "page": 2,
+            "action": "program-blank-page",
+            "programOps": 1,
+            "remainingBefore": 14
+          }
+        ],
+        "conflicts": [
+          {
+            "segment": 1,
+            "page": 3,
+            "reason": "endurance-budget-exhausted",
+            "remainingCycles": 0,
+            "opsNeeded": 1
+          }
+        ],
+        "statement": "新表仅能落实 1/2 段；冲突：段1@P3:endurance-budget-exhausted"
+      },
+      "blocked": true,
+      "statement": "完整旧表副本保存到 P3 后，新表另一段系数无可用页：新表仅能落实 1/2 段；冲突：段1@P3:endurance-budget-exhausted"
+    },
+    "segment0Page": 2,
+    "bootSelection": {
+      "selected": "v1",
+      "layout": 1,
+      "generation": 2,
+      "board": 17,
+      "activeSegments": 0,
+      "sourcePages": [
+        0
+      ],
+      "incompleteV2": [
+        {
+          "board": 17,
+          "generation": 3,
+          "missing": [
+            1
+          ],
+          "pages": [
+            2
+          ]
+        }
+      ],
+      "rejected": [
+        {
+          "choice": "v2",
+          "board": 17,
+          "generation": 3,
+          "reason": "incomplete-segments-missing-1",
+          "pages": [
+            2
+          ]
+        },
+        {
+          "choice": "v2",
+          "page": 1,
+          "reason": "invalid-or-partial-frame:crc-mismatch+bad-segment-count+segment-index-out-of-range+bad-temperature-range+bad-precision-class+bad-flags",
+          "header": {
+            "board": 17,
+            "layout": 2,
+            "generation": 3,
+            "coeffs": [
+              20,
+              18,
+              14,
+              10
+            ]
+          }
+        }
+      ]
+    },
+    "registerReadback": {
+      "layout": 1,
+      "active": 0,
+      "board": 17
+    },
+    "bootId": 2
+  }
+}

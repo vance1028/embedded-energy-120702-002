@@ -1,0 +1,43 @@
+{
+  "id": "board-42-repeat",
+  "label": "板42：新板号/新页面区域/新校准变更的可重复办理",
+  "dataDir": ".",
+  "shiftPath": null,
+  "board": 42,
+  "timeWindow": [8, 60],
+  "oldReport": {
+    "id": 4201,
+    "board": 42,
+    "temperature": 15,
+    "raw": [3000, 3100],
+    "reportAt": 20,
+    "effectiveAt": 12,
+    "evidence": "fixtures/board-b/contract.json oldMeasurements[0]"
+  },
+  "oldPage": 0,
+  "oldScope": [10, 28],
+  "oldGeneration": 1,
+  "newLayout": {
+    "generation": 2,
+    "regionPages": [1, 2],
+    "effectiveAt": 55,
+    "precisionClass": 2,
+    "segments": [
+      { "index": 0, "label": "低温漂移段", "range": [10, 29], "coeffs": [30, 22, 16, 12] },
+      { "index": 1, "label": "高温漂移段", "range": [30, 48], "coeffs": [8, 5, 9, 3] }
+    ]
+  },
+  "cutDrill": { "page": 1, "segmentIndex": 0, "cutAfter": 7, "note": "在区域首页 P1 的既有残页上复现 7 字节掉电并完整恢复" },
+  "brokenIntake": [
+    { "id": "b-intake-low", "at": 18, "temperature": 15, "raw": [3000, 3100], "expect": "accepted-old" },
+    { "id": "b-fresh-broken", "at": 50, "temperature": 37, "raw": [3300, 3400], "expect": "gap" }
+  ],
+  "liveMeasurements": [
+    { "id": "b-fresh-live", "requestId": "b-fresh", "at": 52, "temperature": 37, "raw": [3300, 3400], "segmentIndex": 1, "reference": 52.7 }
+  ],
+  "specimenSeries": [
+    { "specimen": "SP-42", "obsId": "SP42-A", "at": 15, "temperature": 15, "raw": [3000, 3100], "phase": "initial-v1" },
+    { "specimen": "SP-42", "obsId": "SP42-B", "at": 52, "temperature": 37, "raw": [3300, 3400], "phase": "live-v2", "segmentIndex": 1, "reference": 52.7 }
+  ],
+  "conflictDemo": null
+}

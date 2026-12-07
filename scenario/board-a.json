@@ -1,0 +1,44 @@
+{
+  "id": "board-17",
+  "label": "板17：旧报告待交 + 新分段系数到工作站的迁移办理",
+  "dataDir": "../data",
+  "shiftPath": "../data/shift.json",
+  "board": 17,
+  "timeWindow": [18, 53],
+  "oldReport": {
+    "id": 17,
+    "board": 17,
+    "temperature": 22,
+    "raw": [4096, 4224],
+    "reportAt": 29,
+    "effectiveAt": 17,
+    "evidence": "shift.json events@at=17 boot{active:0,layout:1}；contract.oldMeasurements[0].reportAt=29"
+  },
+  "oldPage": 0,
+  "oldScope": [18, 30],
+  "oldGeneration": 2,
+  "newLayout": {
+    "generation": 3,
+    "regionPages": [2, 3],
+    "effectiveAt": 49,
+    "precisionClass": 2,
+    "segments": [
+      { "index": 0, "label": "低温漂移段", "range": [18, 34], "coeffs": [20, 18, 14, 10] },
+      { "index": 1, "label": "高温漂移段", "range": [35, 53], "coeffs": [6, 7, 4, 9] }
+    ]
+  },
+  "cutDrill": { "page": 2, "segmentIndex": 0, "cutAfter": 7, "note": "复现 shift events@at=11 的 7 字节掉电残页形态" },
+  "brokenIntake": [
+    { "id": "intake-low-t22", "at": 24, "temperature": 22, "raw": [4100, 4200], "expect": "accepted-old", "crossRef": "shift.events@at=22 measurement.raw" },
+    { "id": "fresh-broken", "requestId": "fresh", "at": 44, "temperature": 41, "raw": [4210, 4320], "expect": "gap" }
+  ],
+  "liveMeasurements": [
+    { "id": "fresh-live", "requestId": "fresh", "at": 45, "temperature": 41, "raw": [4210, 4320], "segmentIndex": 1, "reference": 60.4 }
+  ],
+  "specimenSeries": [
+    { "specimen": "SP-09", "obsId": "SP09-A", "at": 22, "temperature": 24, "raw": [4100, 4200], "phase": "initial-v1", "crossRef": "shift.events@at=22" },
+    { "specimen": "SP-09", "obsId": "SP09-B", "at": 44, "temperature": 41, "raw": [4210, 4320], "phase": "broken", "requestId": "fresh" },
+    { "specimen": "SP-09", "obsId": "SP09-C", "at": 46, "temperature": 19, "raw": [4080, 4210], "phase": "live-v2", "segmentIndex": 0, "reference": 172.38 }
+  ],
+  "conflictDemo": { "copyPage": 3, "segment0Page": 2, "copyNote": "把完整旧表副本写到新表固定区域的尾页 P3（该页剩余擦写次数仅 1）" }
+}

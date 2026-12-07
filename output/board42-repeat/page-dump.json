@@ -1,0 +1,252 @@
+{
+  "descriptorId": "board-42-repeat",
+  "board": 42,
+  "pageSize": 16,
+  "dataDir": "/workspace/fixtures/board-b",
+  "initialPages": [
+    {
+      "page": 0,
+      "offset": 0,
+      "status": "valid-legacy",
+      "kind": "v1-legacy",
+      "hex": "2a01011f1c140f04060902000b0c0d0e",
+      "generation": 1,
+      "coeffs": [
+        31,
+        28,
+        20,
+        15,
+        4,
+        6,
+        9,
+        2
+      ],
+      "frame": null,
+      "headerLike": null,
+      "reasons": null
+    },
+    {
+      "page": 1,
+      "offset": 16,
+      "status": "invalid",
+      "kind": "v2-header-invalid",
+      "hex": "2a02021e16100cffffffffffffffffff",
+      "generation": null,
+      "coeffs": null,
+      "frame": null,
+      "headerLike": {
+        "board": 42,
+        "layout": 2,
+        "generation": 2,
+        "coeffs": [
+          30,
+          22,
+          16,
+          12
+        ]
+      },
+      "reasons": [
+        "crc-mismatch",
+        "bad-segment-count",
+        "segment-index-out-of-range",
+        "bad-temperature-range",
+        "bad-precision-class",
+        "bad-flags"
+      ]
+    },
+    {
+      "page": 2,
+      "offset": 32,
+      "status": "blank",
+      "kind": "blank",
+      "hex": "ffffffffffffffffffffffffffffffff",
+      "generation": null,
+      "coeffs": null,
+      "frame": null,
+      "headerLike": null,
+      "reasons": null
+    },
+    {
+      "page": 3,
+      "offset": 48,
+      "status": "blank",
+      "kind": "blank",
+      "hex": "ffffffffffffffffffffffffffffffff",
+      "generation": null,
+      "coeffs": null,
+      "frame": null,
+      "headerLike": null,
+      "reasons": null
+    }
+  ],
+  "afterCutPages": [
+    {
+      "page": 0,
+      "offset": 0,
+      "status": "valid-legacy",
+      "kind": "v1-legacy",
+      "hex": "2a01011f1c140f04060902000b0c0d0e",
+      "generation": 1,
+      "coeffs": [
+        31,
+        28,
+        20,
+        15,
+        4,
+        6,
+        9,
+        2
+      ],
+      "frame": null,
+      "headerLike": null,
+      "reasons": null
+    },
+    {
+      "page": 1,
+      "offset": 16,
+      "status": "invalid",
+      "kind": "v2-header-invalid",
+      "hex": "2a02021e16100cffffffffffffffffff",
+      "generation": null,
+      "coeffs": null,
+      "frame": null,
+      "headerLike": {
+        "board": 42,
+        "layout": 2,
+        "generation": 2,
+        "coeffs": [
+          30,
+          22,
+          16,
+          12
+        ]
+      },
+      "reasons": [
+        "crc-mismatch",
+        "bad-segment-count",
+        "segment-index-out-of-range",
+        "bad-temperature-range",
+        "bad-precision-class",
+        "bad-flags"
+      ]
+    },
+    {
+      "page": 2,
+      "offset": 32,
+      "status": "blank",
+      "kind": "blank",
+      "hex": "ffffffffffffffffffffffffffffffff",
+      "generation": null,
+      "coeffs": null,
+      "frame": null,
+      "headerLike": null,
+      "reasons": null
+    },
+    {
+      "page": 3,
+      "offset": 48,
+      "status": "blank",
+      "kind": "blank",
+      "hex": "ffffffffffffffffffffffffffffffff",
+      "generation": null,
+      "coeffs": null,
+      "frame": null,
+      "headerLike": null,
+      "reasons": null
+    }
+  ],
+  "finalPages": [
+    {
+      "page": 0,
+      "offset": 0,
+      "status": "valid-legacy",
+      "kind": "v1-legacy",
+      "hex": "2a01011f1c140f04060902000b0c0d0e",
+      "generation": 1,
+      "coeffs": [
+        31,
+        28,
+        20,
+        15,
+        4,
+        6,
+        9,
+        2
+      ],
+      "frame": null,
+      "headerLike": null,
+      "reasons": null
+    },
+    {
+      "page": 1,
+      "offset": 16,
+      "status": "valid",
+      "kind": "v2-segment",
+      "hex": "2a02021e16100c00020a1d02370000a6",
+      "generation": null,
+      "coeffs": null,
+      "frame": {
+        "board": 42,
+        "layout": 2,
+        "generation": 2,
+        "coeffs": [
+          30,
+          22,
+          16,
+          12
+        ],
+        "segmentIndex": 0,
+        "segmentCount": 2,
+        "tempLow": 10,
+        "tempHigh": 29,
+        "precisionClass": 2,
+        "effectiveAt": 55,
+        "flags": 0
+      },
+      "headerLike": null,
+      "reasons": null
+    },
+    {
+      "page": 2,
+      "offset": 32,
+      "status": "valid",
+      "kind": "v2-segment",
+      "hex": "2a02020805090301021e3002370000d1",
+      "generation": null,
+      "coeffs": null,
+      "frame": {
+        "board": 42,
+        "layout": 2,
+        "generation": 2,
+        "coeffs": [
+          8,
+          5,
+          9,
+          3
+        ],
+        "segmentIndex": 1,
+        "segmentCount": 2,
+        "tempLow": 30,
+        "tempHigh": 48,
+        "precisionClass": 2,
+        "effectiveAt": 55,
+        "flags": 0
+      },
+      "headerLike": null,
+      "reasons": null
+    },
+    {
+      "page": 3,
+      "offset": 48,
+      "status": "blank",
+      "kind": "blank",
+      "hex": "ffffffffffffffffffffffffffffffff",
+      "generation": null,
+      "coeffs": null,
+      "frame": null,
+      "headerLike": null,
+      "reasons": null
+    }
+  ],
+  "finalFlashHex": "2a01011f1c140f04060902000b0c0d0e2a02021e16100c00020a1d02370000a62a02020805090301021e3002370000d1ffffffffffffffffffffffffffffffff"
+}

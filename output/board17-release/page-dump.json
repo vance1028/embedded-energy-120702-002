@@ -1,0 +1,286 @@
+{
+  "descriptorId": "board-17",
+  "board": 17,
+  "pageSize": 16,
+  "dataDir": "/workspace/data",
+  "initialPages": [
+    {
+      "page": 0,
+      "offset": 0,
+      "status": "valid-legacy",
+      "kind": "v1-legacy",
+      "hex": "1101022827221505070800000b0c0d0e",
+      "generation": 2,
+      "coeffs": [
+        40,
+        39,
+        34,
+        21,
+        5,
+        7,
+        8,
+        0
+      ],
+      "frame": null,
+      "headerLike": null,
+      "reasons": null
+    },
+    {
+      "page": 1,
+      "offset": 16,
+      "status": "invalid",
+      "kind": "v2-header-invalid",
+      "hex": "11020314120e0a0500ffffffffffffff",
+      "generation": null,
+      "coeffs": null,
+      "frame": null,
+      "headerLike": {
+        "board": 17,
+        "layout": 2,
+        "generation": 3,
+        "coeffs": [
+          20,
+          18,
+          14,
+          10
+        ]
+      },
+      "reasons": [
+        "crc-mismatch",
+        "bad-segment-count",
+        "segment-index-out-of-range",
+        "bad-temperature-range",
+        "bad-precision-class",
+        "bad-flags"
+      ]
+    },
+    {
+      "page": 2,
+      "offset": 32,
+      "status": "blank",
+      "kind": "blank",
+      "hex": "ffffffffffffffffffffffffffffffff",
+      "generation": null,
+      "coeffs": null,
+      "frame": null,
+      "headerLike": null,
+      "reasons": null
+    },
+    {
+      "page": 3,
+      "offset": 48,
+      "status": "blank",
+      "kind": "blank",
+      "hex": "ffffffffffffffffffffffffffffffff",
+      "generation": null,
+      "coeffs": null,
+      "frame": null,
+      "headerLike": null,
+      "reasons": null
+    }
+  ],
+  "afterCutPages": [
+    {
+      "page": 0,
+      "offset": 0,
+      "status": "valid-legacy",
+      "kind": "v1-legacy",
+      "hex": "1101022827221505070800000b0c0d0e",
+      "generation": 2,
+      "coeffs": [
+        40,
+        39,
+        34,
+        21,
+        5,
+        7,
+        8,
+        0
+      ],
+      "frame": null,
+      "headerLike": null,
+      "reasons": null
+    },
+    {
+      "page": 1,
+      "offset": 16,
+      "status": "invalid",
+      "kind": "v2-header-invalid",
+      "hex": "11020314120e0a0500ffffffffffffff",
+      "generation": null,
+      "coeffs": null,
+      "frame": null,
+      "headerLike": {
+        "board": 17,
+        "layout": 2,
+        "generation": 3,
+        "coeffs": [
+          20,
+          18,
+          14,
+          10
+        ]
+      },
+      "reasons": [
+        "crc-mismatch",
+        "bad-segment-count",
+        "segment-index-out-of-range",
+        "bad-temperature-range",
+        "bad-precision-class",
+        "bad-flags"
+      ]
+    },
+    {
+      "page": 2,
+      "offset": 32,
+      "status": "invalid",
+      "kind": "v2-header-invalid",
+      "hex": "11020314120e0affffffffffffffffff",
+      "generation": null,
+      "coeffs": null,
+      "frame": null,
+      "headerLike": {
+        "board": 17,
+        "layout": 2,
+        "generation": 3,
+        "coeffs": [
+          20,
+          18,
+          14,
+          10
+        ]
+      },
+      "reasons": [
+        "crc-mismatch",
+        "bad-segment-count",
+        "segment-index-out-of-range",
+        "bad-temperature-range",
+        "bad-precision-class",
+        "bad-flags"
+      ]
+    },
+    {
+      "page": 3,
+      "offset": 48,
+      "status": "blank",
+      "kind": "blank",
+      "hex": "ffffffffffffffffffffffffffffffff",
+      "generation": null,
+      "coeffs": null,
+      "frame": null,
+      "headerLike": null,
+      "reasons": null
+    }
+  ],
+  "finalPages": [
+    {
+      "page": 0,
+      "offset": 0,
+      "status": "valid-legacy",
+      "kind": "v1-legacy",
+      "hex": "1101022827221505070800000b0c0d0e",
+      "generation": 2,
+      "coeffs": [
+        40,
+        39,
+        34,
+        21,
+        5,
+        7,
+        8,
+        0
+      ],
+      "frame": null,
+      "headerLike": null,
+      "reasons": null
+    },
+    {
+      "page": 1,
+      "offset": 16,
+      "status": "invalid",
+      "kind": "v2-header-invalid",
+      "hex": "11020314120e0a0500ffffffffffffff",
+      "generation": null,
+      "coeffs": null,
+      "frame": null,
+      "headerLike": {
+        "board": 17,
+        "layout": 2,
+        "generation": 3,
+        "coeffs": [
+          20,
+          18,
+          14,
+          10
+        ]
+      },
+      "reasons": [
+        "crc-mismatch",
+        "bad-segment-count",
+        "segment-index-out-of-range",
+        "bad-temperature-range",
+        "bad-precision-class",
+        "bad-flags"
+      ]
+    },
+    {
+      "page": 2,
+      "offset": 32,
+      "status": "valid",
+      "kind": "v2-segment",
+      "hex": "11020314120e0a0002122202310000ad",
+      "generation": null,
+      "coeffs": null,
+      "frame": {
+        "board": 17,
+        "layout": 2,
+        "generation": 3,
+        "coeffs": [
+          20,
+          18,
+          14,
+          10
+        ],
+        "segmentIndex": 0,
+        "segmentCount": 2,
+        "tempLow": 18,
+        "tempHigh": 34,
+        "precisionClass": 2,
+        "effectiveAt": 49,
+        "flags": 0
+      },
+      "headerLike": null,
+      "reasons": null
+    },
+    {
+      "page": 3,
+      "offset": 48,
+      "status": "valid",
+      "kind": "v2-segment",
+      "hex": "110203060704090102233502310000de",
+      "generation": null,
+      "coeffs": null,
+      "frame": {
+        "board": 17,
+        "layout": 2,
+        "generation": 3,
+        "coeffs": [
+          6,
+          7,
+          4,
+          9
+        ],
+        "segmentIndex": 1,
+        "segmentCount": 2,
+        "tempLow": 35,
+        "tempHigh": 53,
+        "precisionClass": 2,
+        "effectiveAt": 49,
+        "flags": 0
+      },
+      "headerLike": null,
+      "reasons": null
+    }
+  ],
+  "finalFlashHex": "1101022827221505070800000b0c0d0e11020314120e0a0500ffffffffffffff11020314120e0a0002122202310000ad110203060704090102233502310000de"
+}

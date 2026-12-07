@@ -1,0 +1,130 @@
+{
+  "witnessId": "WIT-17-G2",
+  "domain": "synthetic-power-meter-witness/v1",
+  "kind": "independent-calibration-witness",
+  "createdAtLogicalAt": 17,
+  "board": 17,
+  "retainedParameters": {
+    "calId": "CAL-17-L1-G2",
+    "layout": 1,
+    "generation": 2,
+    "scope": [
+      18,
+      30
+    ],
+    "effectiveAt": 17,
+    "coeffs": [
+      40,
+      39,
+      34,
+      21,
+      5,
+      7,
+      8,
+      0
+    ],
+    "affineCoeffs": [
+      40,
+      39,
+      34,
+      21
+    ],
+    "sourcePage": 0,
+    "sourceOffset": 0,
+    "sourceLength": 16,
+    "sourcePageSha256": "11e30ecdb8d5f6c39bee55c15325da656fd8d5e826df0038d66515aaeb1470bd",
+    "sourcePageBytesHex": "1101022827221505070800000b0c0d0e"
+  },
+  "oldReport": {
+    "id": 17,
+    "reportAt": 29,
+    "temperature": 22,
+    "raw": [
+      4096,
+      4224
+    ]
+  },
+  "reinterpretation": {
+    "reportId": 17,
+    "board": 17,
+    "temperature": 22,
+    "raw": [
+      4096,
+      4224
+    ],
+    "reportAt": 29,
+    "calibration": {
+      "calId": "CAL-17-L1-G2",
+      "board": 17,
+      "layout": 1,
+      "generation": 2,
+      "scope": [
+        18,
+        30
+      ],
+      "effectiveAt": 17,
+      "sourcePage": 0,
+      "sourcePageSha256": "11e30ecdb8d5f6c39bee55c15325da656fd8d5e826df0038d66515aaeb1470bd"
+    },
+    "formula": "E = (raw0*c0 + raw1*c1 + c2*1000 + c3*100) / 1000",
+    "coeffsUsed": [
+      40,
+      39,
+      34,
+      21
+    ],
+    "driftReservedIgnored": [
+      5,
+      7,
+      8,
+      0
+    ],
+    "indication": 364.676,
+    "precision": {
+      "key": "legacy-fixed",
+      "label": "旧定长布局精度（无温漂分段，宽限）",
+      "tolerancePct": 0.8,
+      "piecewise": false
+    },
+    "note": "按旧定长固件的实际换算原值重算；旧布局不做温漂分段修正。"
+  },
+  "bootEvidence": {
+    "bootId": 1,
+    "selection": {
+      "selected": "v1",
+      "layout": 1,
+      "generation": 2,
+      "board": 17,
+      "activeSegments": 0,
+      "sourcePages": [
+        0
+      ],
+      "incompleteV2": [],
+      "rejected": [
+        {
+          "choice": "v2",
+          "page": 1,
+          "reason": "invalid-or-partial-frame:crc-mismatch+bad-segment-count+segment-index-out-of-range+bad-temperature-range+bad-precision-class+bad-flags",
+          "header": {
+            "board": 17,
+            "layout": 2,
+            "generation": 3,
+            "coeffs": [
+              20,
+              18,
+              14,
+              10
+            ]
+          }
+        }
+      ]
+    },
+    "registerReadback": {
+      "layout": 1,
+      "active": 0,
+      "board": 17
+    }
+  },
+  "policyNote": "工作站侧独立可复核见证，保留必要参数；不占用设备页，不释放旧表",
+  "seal": "daf0ffb2600fa8901a66fdcb1bb941883aee661bc9cef568dba2db11012d6f7c"
+}

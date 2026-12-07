@@ -8,6 +8,10 @@
   "type": "module",
   "scripts": {
     "board": "node bench/board.mjs",
+    "handover": "node scripts/handover.mjs",
+    "verify-witness": "node scripts/verify-witness.mjs",
+    "verify-artifacts": "node scripts/verify-artifacts.mjs",
+    "make-fixture-b": "node scripts/make-fixture-b.mjs",
     "test": "node --test"
   }
 }

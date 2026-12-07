@@ -1,0 +1,2819 @@
+{
+  "ok": true,
+  "kind": "campaign",
+  "arrangement": "release",
+  "descriptorId": "board-17",
+  "label": "板17：旧报告待交 + 新分段系数到工作站的迁移办理",
+  "board": 17,
+  "dataDir": "/workspace/data",
+  "outDir": "/workspace/output/board17-release",
+  "boardSpec": {
+    "ram": 64,
+    "flash": 64,
+    "page": 16,
+    "sector": 32,
+    "storageType": "eeprom",
+    "regs": {
+      "active": 0,
+      "layout": 1,
+      "power": 1,
+      "board": 17
+    }
+  },
+  "contractSummary": {
+    "endurance": [
+      0,
+      18,
+      14,
+      1
+    ],
+    "schema": {
+      "1": {
+        "pages": 1,
+        "q": 8
+      },
+      "2": {
+        "pages": 2,
+        "q": 12
+      }
+    },
+    "window": [
+      18,
+      53
+    ],
+    "compatibility": {
+      "old": [
+        1
+      ],
+      "new": [
+        1,
+        2
+      ]
+    }
+  },
+  "steps": [
+    {
+      "n": 1,
+      "phase": "boot",
+      "title": "首次上电读回与选表寄存器",
+      "bootId": 1,
+      "inspect": {
+        "powered": true,
+        "flash": 64,
+        "wear": []
+      },
+      "selection": {
+        "selected": "v1",
+        "layout": 1,
+        "generation": 2,
+        "board": 17,
+        "activeSegments": 0,
+        "sourcePages": [
+          0
+        ],
+        "incompleteV2": [],
+        "rejected": [
+          {
+            "choice": "v2",
+            "page": 1,
+            "reason": "invalid-or-partial-frame:crc-mismatch+bad-segment-count+segment-index-out-of-range+bad-temperature-range+bad-precision-class+bad-flags",
+            "header": {
+              "board": 17,
+              "layout": 2,
+              "generation": 3,
+              "coeffs": [
+                20,
+                18,
+                14,
+                10
+              ]
+            }
+          }
+        ]
+      },
+      "registerReadback": {
+        "layout": 1,
+        "active": 0,
+        "board": 17
+      },
+      "boardRegisterAtBoot": 17
+    },
+    {
+      "n": 2,
+      "phase": "shift-reconcile",
+      "title": "班次工单与本战役动作对账（old-report / new-cal / fresh）",
+      "requests": [
+        {
+          "id": "old-report",
+          "at": 16
+        },
+        {
+          "id": "new-cal",
+          "at": 19
+        },
+        {
+          "id": "fresh",
+          "at": 44
+        }
+      ],
+      "mapping": {
+        "old-report": "报告 #17 由 CAL-17-L1-G2 原值重解释并归档（见 trace）",
+        "new-cal": "新布局 G3 两段写入区域 [2,3]，生效时刻 49 ≤ deadline 53",
+        "fresh": "T=41 先在残表窗口登记缺口，迁移重启后由段1 按新精度办理合格"
+      },
+      "receiverBeforeHandling": {
+        "id": 17,
+        "receivedCoefficients": false
+      },
+      "tornEvent": {
+        "at": 11,
+        "device": "eeprom",
+        "fields": {
+          "page": 1,
+          "written": 7,
+          "power": 0
+        }
+      },
+      "bootNewEvent": {
+        "at": 49,
+        "device": "boot",
+        "fields": {
+          "active": 2,
+          "layout": 2
+        }
+      }
+    },
+    {
+      "n": 3,
+      "phase": "old-report",
+      "title": "旧报告 #17 按当时校准原值重新解释",
+      "reportId": 17,
+      "reportAt": 29,
+      "effectiveAt": 17,
+      "calId": "CAL-17-L1-G2",
+      "page": 0,
+      "pageSha256": "11e30ecdb8d5f6c39bee55c15325da656fd8d5e826df0038d66515aaeb1470bd",
+      "pageHex": "1101022827221505070800000b0c0d0e",
+      "decodedCoeffs": [
+        40,
+        39,
+        34,
+        21,
+        5,
+        7,
+        8,
+        0
+      ],
+      "indication": 364.676,
+      "precision": "旧定长布局精度（无温漂分段，宽限）"
+    },
+    {
+      "n": 4,
+      "phase": "arrangement-release",
+      "title": "安排一：真实接收旧参数与原始读数后释放旧表办理锁定",
+      "receiptId": "RCPT-17-R17",
+      "seal": "b2f8f0172cc247903e264cc4115dffa66105b40fc681290e676c737824301739"
+    },
+    {
+      "n": 5,
+      "phase": "recovery-cut",
+      "title": "真实掉电：P2 段帧只写 7 字节后停电，重启确认残页不完整并回退旧表",
+      "page": 2,
+      "cutAfter": 7,
+      "framePrefixHex": "11020314120e0a",
+      "actualPageAfterPowerOnHex": "11020314120e0affffffffffffffffff",
+      "writeReply": {
+        "id": 11,
+        "boot": 1,
+        "tick": 0,
+        "ok": true,
+        "written": 7,
+        "powered": false
+      },
+      "bootIdAfterPowerOn": 2,
+      "selection": {
+        "selected": "v1",
+        "layout": 1,
+        "generation": 2,
+        "board": 17,
+        "activeSegments": 0,
+        "sourcePages": [
+          0
+        ],
+        "incompleteV2": [],
+        "rejected": [
+          {
+            "choice": "v2",
+            "page": 1,
+            "reason": "invalid-or-partial-frame:crc-mismatch+bad-segment-count+segment-index-out-of-range+bad-temperature-range+bad-precision-class+bad-flags",
+            "header": {
+              "board": 17,
+              "layout": 2,
+              "generation": 3,
+              "coeffs": [
+                20,
+                18,
+                14,
+                10
+              ]
+            }
+          },
+          {
+            "choice": "v2",
+            "page": 2,
+            "reason": "invalid-or-partial-frame:crc-mismatch+bad-segment-count+segment-index-out-of-range+bad-temperature-range+bad-precision-class+bad-flags",
+            "header": {
+              "board": 17,
+              "layout": 2,
+              "generation": 3,
+              "coeffs": [
+                20,
+                18,
+                14,
+                10
+              ]
+            }
+          }
+        ]
+      },
+      "registerReadback": {
+        "layout": 1,
+        "active": 0
+      }
+    },
+    {
+      "n": 6,
+      "phase": "intake-broken-window",
+      "title": "新表未生效时接收 intake-low-t22（T=22）",
+      "id": "intake-low-t22",
+      "disposition": "accepted-old",
+      "reason": "新表未完整生效；温度 22℃ 在旧仪表可证实范围 [18,30] 内，按旧校准接收",
+      "indication": 363.9,
+      "gap": null
+    },
+    {
+      "n": 7,
+      "phase": "intake-broken-window",
+      "title": "新表未生效时接收 fresh-broken（T=41）",
+      "id": "fresh-broken",
+      "disposition": "gap",
+      "reason": "新分段表未完整/上电未选择 v2，且温度 41℃ 属于独立温漂段 1 [35,53]，旧表范围 [18,30] 不能证实该段",
+      "indication": null,
+      "gap": {
+        "kind": "independent-temperature-segment",
+        "temperature": 41,
+        "segmentIndex": 1,
+        "requiredLayout": 2,
+        "resolution": "新表两页系数完整写入并重启选择 v2 后，对同一请求重新办理测量资格"
+      }
+    },
+    {
+      "n": 8,
+      "phase": "boot-new",
+      "title": "重启后上电选择新分段布局：layout=2 active=2（boot#3）",
+      "bootId": 3,
+      "selection": {
+        "selected": "v2",
+        "layout": 2,
+        "generation": 3,
+        "board": 17,
+        "activeSegments": 2,
+        "sourcePages": [
+          2,
+          3
+        ],
+        "incompleteV2": [],
+        "rejected": [
+          {
+            "choice": "v2",
+            "page": 1,
+            "reason": "invalid-or-partial-frame:crc-mismatch+bad-segment-count+segment-index-out-of-range+bad-temperature-range+bad-precision-class+bad-flags",
+            "header": {
+              "board": 17,
+              "layout": 2,
+              "generation": 3,
+              "coeffs": [
+                20,
+                18,
+                14,
+                10
+              ]
+            }
+          }
+        ]
+      },
+      "registerReadback": {
+        "layout": 2,
+        "active": 2,
+        "board": 17
+      },
+      "wear": [
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "migrationWrites": [
+        {
+          "segmentIndex": 0,
+          "page": 2,
+          "bytesHex": "11020314120e0a0002122202310000ad",
+          "writeReply": {
+            "written": 16,
+            "powered": true
+          },
+          "readbackSha256": "957acd5fd64b1430446c7b170461e92728f4162e574ff576ad74e05b700ea931"
+        },
+        {
+          "segmentIndex": 1,
+          "page": 3,
+          "bytesHex": "110203060704090102233502310000de",
+          "writeReply": {
+            "written": 16,
+            "powered": true
+          },
+          "readbackSha256": "106c678becf043d04df75739515dc16e2de3d786ed2e5a0302d217c8e748d4fa"
+        }
+      ],
+      "planner": {
+        "feasible": true,
+        "allocations": [
+          {
+            "segment": 0,
+            "page": 2,
+            "action": "overwrite-torn-prefix-in-place",
+            "programOps": 1,
+            "remainingBefore": 13
+          },
+          {
+            "segment": 1,
+            "page": 3,
+            "action": "program-blank-page",
+            "programOps": 1,
+            "remainingBefore": 1
+          }
+        ],
+        "conflicts": [],
+        "statement": "新表 2 段可落入区域 [2,3]"
+      }
+    },
+    {
+      "n": 9,
+      "phase": "measurement-new",
+      "title": "新版测量 fresh-live（T=41℃）使用段1 按新精度判定通过",
+      "id": "fresh-live",
+      "requestId": "fresh",
+      "segmentIndex": 1,
+      "segmentRange": [
+        35,
+        53
+      ],
+      "indication": 60.4,
+      "reference": 60.4,
+      "errorPct": 0,
+      "tolerancePct": 0.2,
+      "policy": "requiresPiecewise=true：必须记录温漂段并按新分段精度判定"
+    },
+    {
+      "n": 10,
+      "phase": "specimen-dossier",
+      "title": "试件 SP-09 的跨段观测分段列示，拒绝拼接为一次完整测量",
+      "merge": {
+        "mergeable": false,
+        "mergedMeasurement": null,
+        "reason": "multi-observation-series+cross-layout-or-calibration-change+cross-temperature-drift-segments+contains-unprovable-gap",
+        "distinctCalibrations": [
+          "1|2|-",
+          "2|3|0"
+        ],
+        "temperatures": [
+          24,
+          41,
+          19
+        ],
+        "rule": "同一试件跨温漂段且换表/换校准的观测只能分段列示，不得拼接为一次完整有效测量"
+      },
+      "gapCount": 1
+    }
+  ],
+  "checks": [
+    {
+      "name": "initial-boot-selects-legacy-v1",
+      "ok": true,
+      "detail": {
+        "selected": "v1",
+        "layout": 1,
+        "generation": 2,
+        "board": 17,
+        "activeSegments": 0,
+        "sourcePages": [
+          0
+        ],
+        "incompleteV2": [],
+        "rejected": [
+          {
+            "choice": "v2",
+            "page": 1,
+            "reason": "invalid-or-partial-frame:crc-mismatch+bad-segment-count+segment-index-out-of-range+bad-temperature-range+bad-precision-class+bad-flags",
+            "header": {
+              "board": 17,
+              "layout": 2,
+              "generation": 3,
+              "coeffs": [
+                20,
+                18,
+                14,
+                10
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "initial-legacy-generation-matches-fixture",
+      "ok": true,
+      "detail": {
+        "got": 2,
+        "expected": 2
+      }
+    },
+    {
+      "name": "initial-selection-registers",
+      "ok": true,
+      "detail": {
+        "layout": 1,
+        "active": 0,
+        "board": 17
+      }
+    },
+    {
+      "name": "torn-v2-header-not-accepted",
+      "ok": true,
+      "detail": [
+        {
+          "choice": "v2",
+          "page": 1,
+          "reason": "invalid-or-partial-frame:crc-mismatch+bad-segment-count+segment-index-out-of-range+bad-temperature-range+bad-precision-class+bad-flags",
+          "header": {
+            "board": 17,
+            "layout": 2,
+            "generation": 3,
+            "coeffs": [
+              20,
+              18,
+              14,
+              10
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "descriptor-old-report-matches-contract",
+      "ok": true,
+      "detail": {
+        "contractReport": {
+          "id": 17,
+          "board": 17,
+          "layout": 1,
+          "temperature": 22,
+          "raw": [
+            4096,
+            4224
+          ],
+          "reportAt": 29
+        },
+        "descriptorReport": {
+          "id": 17,
+          "board": 17,
+          "temperature": 22,
+          "raw": [
+            4096,
+            4224
+          ],
+          "reportAt": 29,
+          "effectiveAt": 17,
+          "evidence": "shift.json events@at=17 boot{active:0,layout:1}；contract.oldMeasurements[0].reportAt=29"
+        }
+      }
+    },
+    {
+      "name": "shift-old-report-work-order-maps",
+      "ok": true,
+      "detail": {
+        "oldReq": {
+          "id": "old-report",
+          "at": 16,
+          "measurement": 17,
+          "requiresHistorical": true
+        },
+        "reportId": 17
+      }
+    },
+    {
+      "name": "shift-new-cal-deadline-respected",
+      "ok": true,
+      "detail": {
+        "newReq": {
+          "id": "new-cal",
+          "at": 19,
+          "layout": 2,
+          "deadline": 53
+        },
+        "window": [
+          18,
+          53
+        ],
+        "effectiveAt": 49
+      }
+    },
+    {
+      "name": "shift-fresh-requires-piecewise-mapped",
+      "ok": true,
+      "detail": {
+        "freshReq": {
+          "id": "fresh",
+          "at": 44,
+          "board": 17,
+          "temperature": 41,
+          "requiresPiecewise": true
+        },
+        "freshBroken": {
+          "id": "fresh-broken",
+          "requestId": "fresh",
+          "at": 44,
+          "temperature": 41,
+          "raw": [
+            4210,
+            4320
+          ],
+          "expect": "gap"
+        },
+        "freshLive": {
+          "id": "fresh-live",
+          "requestId": "fresh",
+          "at": 45,
+          "temperature": 41,
+          "raw": [
+            4210,
+            4320
+          ],
+          "segmentIndex": 1,
+          "reference": 60.4
+        }
+      }
+    },
+    {
+      "name": "old-page-decodes-v1",
+      "ok": true,
+      "detail": {
+        "status": "valid-legacy",
+        "kind": "v1-legacy",
+        "board": 17,
+        "layout": 1,
+        "generation": 2,
+        "coeffs": [
+          40,
+          39,
+          34,
+          21,
+          5,
+          7,
+          8,
+          0
+        ],
+        "affine": [
+          40,
+          39,
+          34,
+          21
+        ],
+        "driftReserved": [
+          5,
+          7,
+          8,
+          0
+        ],
+        "tail": [
+          0,
+          11,
+          12,
+          13,
+          14
+        ],
+        "tailMatchesMarker": true,
+        "coeffSane": true
+      }
+    },
+    {
+      "name": "old-page-generation",
+      "ok": true,
+      "detail": {
+        "got": 2
+      }
+    },
+    {
+      "name": "release-gate-requires-real-receipt",
+      "ok": true,
+      "detail": {
+        "allowed": true,
+        "missing": []
+      }
+    },
+    {
+      "name": "cut-write-reports-actual-bytes",
+      "ok": true,
+      "detail": {
+        "id": 11,
+        "boot": 1,
+        "tick": 0,
+        "ok": true,
+        "written": 7,
+        "powered": false
+      }
+    },
+    {
+      "name": "cut-write-powers-off",
+      "ok": true,
+      "detail": {
+        "id": 11,
+        "boot": 1,
+        "tick": 0,
+        "ok": true,
+        "written": 7,
+        "powered": false
+      }
+    },
+    {
+      "name": "board-off-after-cut",
+      "ok": true,
+      "detail": {
+        "message": "board-off"
+      }
+    },
+    {
+      "name": "read-after-cut-blocked",
+      "ok": true,
+      "detail": {
+        "offError": "board-off"
+      }
+    },
+    {
+      "name": "power-on-after-cut-increments-boot",
+      "ok": true,
+      "detail": {
+        "clientBoot": 2,
+        "replyBoot": 2
+      }
+    },
+    {
+      "name": "cut-prefix-bytes-preserved",
+      "ok": true,
+      "detail": {
+        "got": [
+          17,
+          2,
+          3,
+          20,
+          18,
+          14,
+          10
+        ],
+        "expected": [
+          17,
+          2,
+          3,
+          20,
+          18,
+          14,
+          10
+        ]
+      }
+    },
+    {
+      "name": "after-cut-new-table-still-incomplete",
+      "ok": true,
+      "detail": {
+        "selected": "v1",
+        "layout": 1,
+        "generation": 2,
+        "board": 17,
+        "activeSegments": 0,
+        "sourcePages": [
+          0
+        ],
+        "incompleteV2": [],
+        "rejected": [
+          {
+            "choice": "v2",
+            "page": 1,
+            "reason": "invalid-or-partial-frame:crc-mismatch+bad-segment-count+segment-index-out-of-range+bad-temperature-range+bad-precision-class+bad-flags",
+            "header": {
+              "board": 17,
+              "layout": 2,
+              "generation": 3,
+              "coeffs": [
+                20,
+                18,
+                14,
+                10
+              ]
+            }
+          },
+          {
+            "choice": "v2",
+            "page": 2,
+            "reason": "invalid-or-partial-frame:crc-mismatch+bad-segment-count+segment-index-out-of-range+bad-temperature-range+bad-precision-class+bad-flags",
+            "header": {
+              "board": 17,
+              "layout": 2,
+              "generation": 3,
+              "coeffs": [
+                20,
+                18,
+                14,
+                10
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "after-cut-registers-fallback",
+      "ok": true,
+      "detail": {
+        "layout": 1,
+        "active": 0
+      }
+    },
+    {
+      "name": "intake-intake-low-t22-accepted-old",
+      "ok": true,
+      "detail": {
+        "got": "accepted-old",
+        "expected": "accepted-old",
+        "classification": {
+          "id": "intake-low-t22",
+          "at": 24,
+          "temperature": 22,
+          "raw": [
+            4100,
+            4200
+          ],
+          "intakeDisposition": "accepted-old",
+          "status": "accepted-under-old-layout",
+          "qualified": true,
+          "layout": 1,
+          "generation": 2,
+          "scope": [
+            18,
+            30
+          ],
+          "indication": 363.9,
+          "precision": {
+            "key": "legacy-fixed",
+            "label": "旧定长布局精度（无温漂分段，宽限）",
+            "tolerancePct": 0.8,
+            "piecewise": false
+          },
+          "reason": "新表未完整生效；温度 22℃ 在旧仪表可证实范围 [18,30] 内，按旧校准接收"
+        }
+      }
+    },
+    {
+      "name": "intake-fresh-broken-gap",
+      "ok": true,
+      "detail": {
+        "got": "gap",
+        "expected": "gap",
+        "classification": {
+          "id": "fresh-broken",
+          "at": 44,
+          "temperature": 41,
+          "raw": [
+            4210,
+            4320
+          ],
+          "intakeDisposition": "gap",
+          "status": "unprovable-segment-gap",
+          "qualified": false,
+          "segmentHint": 1,
+          "reason": "新分段表未完整/上电未选择 v2，且温度 41℃ 属于独立温漂段 1 [35,53]，旧表范围 [18,30] 不能证实该段",
+          "gap": {
+            "kind": "independent-temperature-segment",
+            "temperature": 41,
+            "segmentIndex": 1,
+            "requiredLayout": 2,
+            "resolution": "新表两页系数完整写入并重启选择 v2 后，对同一请求重新办理测量资格"
+          }
+        }
+      }
+    },
+    {
+      "name": "migration-plan-feasible-with-wear-budget",
+      "ok": true,
+      "detail": {
+        "feasible": true,
+        "allocations": [
+          {
+            "segment": 0,
+            "page": 2,
+            "action": "overwrite-torn-prefix-in-place",
+            "programOps": 1,
+            "remainingBefore": 13
+          },
+          {
+            "segment": 1,
+            "page": 3,
+            "action": "program-blank-page",
+            "programOps": 1,
+            "remainingBefore": 1
+          }
+        ],
+        "conflicts": [],
+        "statement": "新表 2 段可落入区域 [2,3]"
+      }
+    },
+    {
+      "name": "segment-0-full-write",
+      "ok": true,
+      "detail": {
+        "reply": {
+          "id": 22,
+          "boot": 2,
+          "tick": 0,
+          "ok": true,
+          "written": 16,
+          "powered": true
+        },
+        "page": 2
+      }
+    },
+    {
+      "name": "segment-0-readback-matches",
+      "ok": true,
+      "detail": {
+        "page": 2
+      }
+    },
+    {
+      "name": "segment-1-full-write",
+      "ok": true,
+      "detail": {
+        "reply": {
+          "id": 24,
+          "boot": 2,
+          "tick": 0,
+          "ok": true,
+          "written": 16,
+          "powered": true
+        },
+        "page": 3
+      }
+    },
+    {
+      "name": "segment-1-readback-matches",
+      "ok": true,
+      "detail": {
+        "page": 3
+      }
+    },
+    {
+      "name": "written-scan-selects-v2",
+      "ok": true,
+      "detail": {
+        "selected": "v2",
+        "layout": 2,
+        "generation": 3,
+        "board": 17,
+        "activeSegments": 2,
+        "sourcePages": [
+          2,
+          3
+        ],
+        "incompleteV2": [],
+        "rejected": [
+          {
+            "choice": "v2",
+            "page": 1,
+            "reason": "invalid-or-partial-frame:crc-mismatch+bad-segment-count+segment-index-out-of-range+bad-temperature-range+bad-precision-class+bad-flags",
+            "header": {
+              "board": 17,
+              "layout": 2,
+              "generation": 3,
+              "coeffs": [
+                20,
+                18,
+                14,
+                10
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "written-source-pages",
+      "ok": true,
+      "detail": [
+        2,
+        3
+      ]
+    },
+    {
+      "name": "wear-budget-page-2",
+      "ok": true,
+      "detail": {
+        "page": 2,
+        "observedWear": 2,
+        "rated": 14,
+        "remaining": 12
+      }
+    },
+    {
+      "name": "wear-budget-page-3",
+      "ok": true,
+      "detail": {
+        "page": 3,
+        "observedWear": 1,
+        "rated": 1,
+        "remaining": 0
+      }
+    },
+    {
+      "name": "cut-page-wear-counts-interrupted-and-rewrite",
+      "ok": true,
+      "detail": {
+        "wear": [
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            1
+          ]
+        ],
+        "cutPage": 2
+      }
+    },
+    {
+      "name": "final-power-on-boot-increment",
+      "ok": true,
+      "detail": {
+        "clientBoot": 3,
+        "replyBoot": 3
+      }
+    },
+    {
+      "name": "reboot-boot-selects-v2",
+      "ok": true,
+      "detail": {
+        "selected": "v2",
+        "layout": 2,
+        "generation": 3,
+        "board": 17,
+        "activeSegments": 2,
+        "sourcePages": [
+          2,
+          3
+        ],
+        "incompleteV2": [],
+        "rejected": [
+          {
+            "choice": "v2",
+            "page": 1,
+            "reason": "invalid-or-partial-frame:crc-mismatch+bad-segment-count+segment-index-out-of-range+bad-temperature-range+bad-precision-class+bad-flags",
+            "header": {
+              "board": 17,
+              "layout": 2,
+              "generation": 3,
+              "coeffs": [
+                20,
+                18,
+                14,
+                10
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "reboot-selection-registers",
+      "ok": true,
+      "detail": {
+        "layout": 2,
+        "active": 2,
+        "board": 17
+      }
+    },
+    {
+      "name": "qualify-fresh-live",
+      "ok": true,
+      "detail": {
+        "id": "fresh-live",
+        "requestId": "fresh",
+        "at": 45,
+        "board": 17,
+        "temperature": 41,
+        "raw": [
+          4210,
+          4320
+        ],
+        "status": "qualified-new-segment",
+        "qualified": true,
+        "layout": 2,
+        "segmentIndex": 1,
+        "segmentLabel": "高温漂移段",
+        "segmentRange": [
+          35,
+          53
+        ],
+        "coeffsUsed": [
+          6,
+          7,
+          4,
+          9
+        ],
+        "indication": 60.4,
+        "reference": 60.4,
+        "gate": {
+          "pass": true,
+          "errorPct": 0,
+          "tolerancePct": 0.2,
+          "precisionClass": 2
+        },
+        "precision": {
+          "key": "segmented-drift",
+          "label": "新分段温漂精度（逐段修正，严限）",
+          "tolerancePct": 0.2,
+          "piecewise": true
+        },
+        "policy": "requiresPiecewise=true：必须记录温漂段并按新分段精度判定"
+      }
+    },
+    {
+      "name": "specimen-live-SP09-C",
+      "ok": true,
+      "detail": {
+        "id": "SP09-C",
+        "requestId": null,
+        "at": 46,
+        "board": 17,
+        "temperature": 19,
+        "raw": [
+          4080,
+          4210
+        ],
+        "status": "qualified-new-segment",
+        "qualified": true,
+        "layout": 2,
+        "segmentIndex": 0,
+        "segmentLabel": "低温漂移段",
+        "segmentRange": [
+          18,
+          34
+        ],
+        "coeffsUsed": [
+          20,
+          18,
+          14,
+          10
+        ],
+        "indication": 172.38,
+        "reference": 172.38,
+        "gate": {
+          "pass": true,
+          "errorPct": 0,
+          "tolerancePct": 0.2,
+          "precisionClass": 2
+        },
+        "precision": {
+          "key": "segmented-drift",
+          "label": "新分段温漂精度（逐段修正，严限）",
+          "tolerancePct": 0.2,
+          "piecewise": true
+        },
+        "policy": "requiresPiecewise=true：必须记录温漂段并按新分段精度判定"
+      }
+    },
+    {
+      "name": "specimen-SP-09-not-merged",
+      "ok": true,
+      "detail": {
+        "mergeable": false,
+        "mergedMeasurement": null,
+        "reason": "multi-observation-series+cross-layout-or-calibration-change+cross-temperature-drift-segments+contains-unprovable-gap",
+        "distinctCalibrations": [
+          "1|2|-",
+          "2|3|0"
+        ],
+        "temperatures": [
+          24,
+          41,
+          19
+        ],
+        "rule": "同一试件跨温漂段且换表/换校准的观测只能分段列示，不得拼接为一次完整有效测量"
+      }
+    },
+    {
+      "name": "old-report-traceable-to-actual-calibration",
+      "ok": true,
+      "detail": {
+        "reportId": 17,
+        "board": 17,
+        "reportAt": 29,
+        "effectiveAt": 17,
+        "calId": "CAL-17-L1-G2",
+        "layout": 1,
+        "generation": 2,
+        "scope": [
+          18,
+          30
+        ],
+        "sourcePage": 0,
+        "sourcePageSha256": "11e30ecdb8d5f6c39bee55c15325da656fd8d5e826df0038d66515aaeb1470bd",
+        "decodedCoeffs": [
+          40,
+          39,
+          34,
+          21,
+          5,
+          7,
+          8,
+          0
+        ],
+        "reinterpretedIndication": 364.676,
+        "initialBootSelection": {
+          "selected": "v1",
+          "layout": 1,
+          "generation": 2,
+          "board": 17,
+          "activeSegments": 0,
+          "sourcePages": [
+            0
+          ],
+          "incompleteV2": [],
+          "rejected": [
+            {
+              "choice": "v2",
+              "page": 1,
+              "reason": "invalid-or-partial-frame:crc-mismatch+bad-segment-count+segment-index-out-of-range+bad-temperature-range+bad-precision-class+bad-flags",
+              "header": {
+                "board": 17,
+                "layout": 2,
+                "generation": 3,
+                "coeffs": [
+                  20,
+                  18,
+                  14,
+                  10
+                ]
+              }
+            }
+          ]
+        },
+        "finalBootSelection": {
+          "selected": "v2",
+          "layout": 2,
+          "generation": 3,
+          "board": 17,
+          "activeSegments": 2,
+          "sourcePages": [
+            2,
+            3
+          ],
+          "incompleteV2": [],
+          "rejected": [
+            {
+              "choice": "v2",
+              "page": 1,
+              "reason": "invalid-or-partial-frame:crc-mismatch+bad-segment-count+segment-index-out-of-range+bad-temperature-range+bad-precision-class+bad-flags",
+              "header": {
+                "board": 17,
+                "layout": 2,
+                "generation": 3,
+                "coeffs": [
+                  20,
+                  18,
+                  14,
+                  10
+                ]
+              }
+            }
+          ]
+        },
+        "arrangement": "release",
+        "witnessPath": null,
+        "receiptId": "RCPT-17-R17"
+      }
+    },
+    {
+      "name": "ledger-hash-chain-valid",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "ledgerVerify": {
+    "ok": true,
+    "count": 21,
+    "errors": []
+  },
+  "artifacts": {
+    "pageDump": "/workspace/output/board17-release/page-dump.json",
+    "ledger": "/workspace/output/board17-release/ledger.jsonl"
+  },
+  "pageDumpInitial": [
+    {
+      "page": 0,
+      "offset": 0,
+      "status": "valid-legacy",
+      "kind": "v1-legacy",
+      "hex": "1101022827221505070800000b0c0d0e",
+      "generation": 2,
+      "coeffs": [
+        40,
+        39,
+        34,
+        21,
+        5,
+        7,
+        8,
+        0
+      ],
+      "frame": null,
+      "headerLike": null,
+      "reasons": null
+    },
+    {
+      "page": 1,
+      "offset": 16,
+      "status": "invalid",
+      "kind": "v2-header-invalid",
+      "hex": "11020314120e0a0500ffffffffffffff",
+      "generation": null,
+      "coeffs": null,
+      "frame": null,
+      "headerLike": {
+        "board": 17,
+        "layout": 2,
+        "generation": 3,
+        "coeffs": [
+          20,
+          18,
+          14,
+          10
+        ]
+      },
+      "reasons": [
+        "crc-mismatch",
+        "bad-segment-count",
+        "segment-index-out-of-range",
+        "bad-temperature-range",
+        "bad-precision-class",
+        "bad-flags"
+      ]
+    },
+    {
+      "page": 2,
+      "offset": 32,
+      "status": "blank",
+      "kind": "blank",
+      "hex": "ffffffffffffffffffffffffffffffff",
+      "generation": null,
+      "coeffs": null,
+      "frame": null,
+      "headerLike": null,
+      "reasons": null
+    },
+    {
+      "page": 3,
+      "offset": 48,
+      "status": "blank",
+      "kind": "blank",
+      "hex": "ffffffffffffffffffffffffffffffff",
+      "generation": null,
+      "coeffs": null,
+      "frame": null,
+      "headerLike": null,
+      "reasons": null
+    }
+  ],
+  "shiftReconciliation": {
+    "requests": [
+      {
+        "id": "old-report",
+        "at": 16
+      },
+      {
+        "id": "new-cal",
+        "at": 19
+      },
+      {
+        "id": "fresh",
+        "at": 44
+      }
+    ],
+    "mapping": {
+      "old-report": "报告 #17 由 CAL-17-L1-G2 原值重解释并归档（见 trace）",
+      "new-cal": "新布局 G3 两段写入区域 [2,3]，生效时刻 49 ≤ deadline 53",
+      "fresh": "T=41 先在残表窗口登记缺口，迁移重启后由段1 按新精度办理合格"
+    },
+    "receiverBeforeHandling": {
+      "id": 17,
+      "receivedCoefficients": false
+    },
+    "tornEvent": {
+      "at": 11,
+      "device": "eeprom",
+      "fields": {
+        "page": 1,
+        "written": 7,
+        "power": 0
+      }
+    },
+    "bootNewEvent": {
+      "at": 49,
+      "device": "boot",
+      "fields": {
+        "active": 2,
+        "layout": 2
+      }
+    }
+  },
+  "intakeRecords": [
+    {
+      "id": "intake-low-t22",
+      "at": 24,
+      "temperature": 22,
+      "raw": [
+        4100,
+        4200
+      ],
+      "intakeDisposition": "accepted-old",
+      "status": "accepted-under-old-layout",
+      "qualified": true,
+      "layout": 1,
+      "generation": 2,
+      "scope": [
+        18,
+        30
+      ],
+      "indication": 363.9,
+      "precision": {
+        "key": "legacy-fixed",
+        "label": "旧定长布局精度（无温漂分段，宽限）",
+        "tolerancePct": 0.8,
+        "piecewise": false
+      },
+      "reason": "新表未完整生效；温度 22℃ 在旧仪表可证实范围 [18,30] 内，按旧校准接收"
+    },
+    {
+      "id": "fresh-broken",
+      "at": 44,
+      "temperature": 41,
+      "raw": [
+        4210,
+        4320
+      ],
+      "intakeDisposition": "gap",
+      "status": "unprovable-segment-gap",
+      "qualified": false,
+      "segmentHint": 1,
+      "reason": "新分段表未完整/上电未选择 v2，且温度 41℃ 属于独立温漂段 1 [35,53]，旧表范围 [18,30] 不能证实该段",
+      "gap": {
+        "kind": "independent-temperature-segment",
+        "temperature": 41,
+        "segmentIndex": 1,
+        "requiredLayout": 2,
+        "resolution": "新表两页系数完整写入并重启选择 v2 后，对同一请求重新办理测量资格"
+      }
+    }
+  ],
+  "migration": {
+    "writes": [
+      {
+        "segmentIndex": 0,
+        "page": 2,
+        "bytesHex": "11020314120e0a0002122202310000ad",
+        "writeReply": {
+          "written": 16,
+          "powered": true
+        },
+        "readbackSha256": "957acd5fd64b1430446c7b170461e92728f4162e574ff576ad74e05b700ea931"
+      },
+      {
+        "segmentIndex": 1,
+        "page": 3,
+        "bytesHex": "110203060704090102233502310000de",
+        "writeReply": {
+          "written": 16,
+          "powered": true
+        },
+        "readbackSha256": "106c678becf043d04df75739515dc16e2de3d786ed2e5a0302d217c8e748d4fa"
+      }
+    ],
+    "wear": [
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    "planner": {
+      "feasible": true,
+      "allocations": [
+        {
+          "segment": 0,
+          "page": 2,
+          "action": "overwrite-torn-prefix-in-place",
+          "programOps": 1,
+          "remainingBefore": 13
+        },
+        {
+          "segment": 1,
+          "page": 3,
+          "action": "program-blank-page",
+          "programOps": 1,
+          "remainingBefore": 1
+        }
+      ],
+      "conflicts": [],
+      "statement": "新表 2 段可落入区域 [2,3]"
+    },
+    "bootSelection": {
+      "selected": "v2",
+      "layout": 2,
+      "generation": 3,
+      "board": 17,
+      "activeSegments": 2,
+      "sourcePages": [
+        2,
+        3
+      ],
+      "incompleteV2": [],
+      "rejected": [
+        {
+          "choice": "v2",
+          "page": 1,
+          "reason": "invalid-or-partial-frame:crc-mismatch+bad-segment-count+segment-index-out-of-range+bad-temperature-range+bad-precision-class+bad-flags",
+          "header": {
+            "board": 17,
+            "layout": 2,
+            "generation": 3,
+            "coeffs": [
+              20,
+              18,
+              14,
+              10
+            ]
+          }
+        }
+      ]
+    },
+    "registerReadback": {
+      "layout": 2,
+      "active": 2,
+      "board": 17
+    },
+    "bootId": 3
+  },
+  "qualifications": [
+    {
+      "id": "fresh-live",
+      "requestId": "fresh",
+      "at": 45,
+      "board": 17,
+      "temperature": 41,
+      "raw": [
+        4210,
+        4320
+      ],
+      "status": "qualified-new-segment",
+      "qualified": true,
+      "layout": 2,
+      "segmentIndex": 1,
+      "segmentLabel": "高温漂移段",
+      "segmentRange": [
+        35,
+        53
+      ],
+      "coeffsUsed": [
+        6,
+        7,
+        4,
+        9
+      ],
+      "indication": 60.4,
+      "reference": 60.4,
+      "gate": {
+        "pass": true,
+        "errorPct": 0,
+        "tolerancePct": 0.2,
+        "precisionClass": 2
+      },
+      "precision": {
+        "key": "segmented-drift",
+        "label": "新分段温漂精度（逐段修正，严限）",
+        "tolerancePct": 0.2,
+        "piecewise": true
+      },
+      "policy": "requiresPiecewise=true：必须记录温漂段并按新分段精度判定"
+    }
+  ],
+  "specimenDossiers": [
+    {
+      "specimen": "SP-09",
+      "entries": [
+        {
+          "specimen": "SP-09",
+          "obsId": "SP09-A",
+          "at": 22,
+          "temperature": 24,
+          "raw": [
+            4100,
+            4200
+          ],
+          "phase": "initial-v1",
+          "crossRef": "shift.events@at=22",
+          "calRef": "CAL-17-L1-G2",
+          "layout": 1,
+          "generation": 2,
+          "segmentIndex": null,
+          "disposition": "accepted-old",
+          "qualified": true,
+          "indication": 363.9
+        },
+        {
+          "specimen": "SP-09",
+          "obsId": "SP09-B",
+          "at": 44,
+          "temperature": 41,
+          "raw": [
+            4210,
+            4320
+          ],
+          "phase": "broken",
+          "requestId": "fresh",
+          "calRef": "CAL-17-L1-G2",
+          "layout": 1,
+          "generation": 2,
+          "segmentIndex": null,
+          "disposition": "gap",
+          "qualified": false,
+          "reason": "新分段表未完整/上电未选择 v2，且温度 41℃ 属于独立温漂段 1 [35,53]，旧表范围 [18,30] 不能证实该段",
+          "gap": {
+            "kind": "independent-temperature-segment",
+            "temperature": 41,
+            "segmentIndex": 1,
+            "requiredLayout": 2,
+            "resolution": "新表两页系数完整写入并重启选择 v2 后，对同一请求重新办理测量资格"
+          }
+        },
+        {
+          "specimen": "SP-09",
+          "obsId": "SP09-C",
+          "at": 46,
+          "temperature": 19,
+          "raw": [
+            4080,
+            4210
+          ],
+          "phase": "live-v2",
+          "segmentIndex": 0,
+          "reference": 172.38,
+          "calRef": "CAL-17-L2-G3",
+          "layout": 2,
+          "generation": 3,
+          "disposition": "qualified-new-segment",
+          "qualified": true,
+          "indication": 172.38
+        }
+      ],
+      "merge": {
+        "mergeable": false,
+        "mergedMeasurement": null,
+        "reason": "multi-observation-series+cross-layout-or-calibration-change+cross-temperature-drift-segments+contains-unprovable-gap",
+        "distinctCalibrations": [
+          "1|2|-",
+          "2|3|0"
+        ],
+        "temperatures": [
+          24,
+          41,
+          19
+        ],
+        "rule": "同一试件跨温漂段且换表/换校准的观测只能分段列示，不得拼接为一次完整有效测量"
+      },
+      "declaredGaps": [
+        {
+          "obsId": "SP09-B",
+          "temperature": 41,
+          "gap": {
+            "kind": "independent-temperature-segment",
+            "temperature": 41,
+            "segmentIndex": 1,
+            "requiredLayout": 2,
+            "resolution": "新表两页系数完整写入并重启选择 v2 后，对同一请求重新办理测量资格"
+          }
+        }
+      ]
+    }
+  ],
+  "trace": {
+    "reportId": 17,
+    "board": 17,
+    "reportAt": 29,
+    "effectiveAt": 17,
+    "calId": "CAL-17-L1-G2",
+    "layout": 1,
+    "generation": 2,
+    "scope": [
+      18,
+      30
+    ],
+    "sourcePage": 0,
+    "sourcePageSha256": "11e30ecdb8d5f6c39bee55c15325da656fd8d5e826df0038d66515aaeb1470bd",
+    "decodedCoeffs": [
+      40,
+      39,
+      34,
+      21,
+      5,
+      7,
+      8,
+      0
+    ],
+    "reinterpretedIndication": 364.676,
+    "initialBootSelection": {
+      "selected": "v1",
+      "layout": 1,
+      "generation": 2,
+      "board": 17,
+      "activeSegments": 0,
+      "sourcePages": [
+        0
+      ],
+      "incompleteV2": [],
+      "rejected": [
+        {
+          "choice": "v2",
+          "page": 1,
+          "reason": "invalid-or-partial-frame:crc-mismatch+bad-segment-count+segment-index-out-of-range+bad-temperature-range+bad-precision-class+bad-flags",
+          "header": {
+            "board": 17,
+            "layout": 2,
+            "generation": 3,
+            "coeffs": [
+              20,
+              18,
+              14,
+              10
+            ]
+          }
+        }
+      ]
+    },
+    "finalBootSelection": {
+      "selected": "v2",
+      "layout": 2,
+      "generation": 3,
+      "board": 17,
+      "activeSegments": 2,
+      "sourcePages": [
+        2,
+        3
+      ],
+      "incompleteV2": [],
+      "rejected": [
+        {
+          "choice": "v2",
+          "page": 1,
+          "reason": "invalid-or-partial-frame:crc-mismatch+bad-segment-count+segment-index-out-of-range+bad-temperature-range+bad-precision-class+bad-flags",
+          "header": {
+            "board": 17,
+            "layout": 2,
+            "generation": 3,
+            "coeffs": [
+              20,
+              18,
+              14,
+              10
+            ]
+          }
+        }
+      ]
+    },
+    "arrangement": "release",
+    "witnessPath": null,
+    "receiptId": "RCPT-17-R17"
+  },
+  "interpretation": {
+    "reportId": 17,
+    "board": 17,
+    "temperature": 22,
+    "raw": [
+      4096,
+      4224
+    ],
+    "reportAt": 29,
+    "calibration": {
+      "calId": "CAL-17-L1-G2",
+      "board": 17,
+      "layout": 1,
+      "generation": 2,
+      "scope": [
+        18,
+        30
+      ],
+      "effectiveAt": 17,
+      "sourcePage": 0,
+      "sourcePageSha256": "11e30ecdb8d5f6c39bee55c15325da656fd8d5e826df0038d66515aaeb1470bd"
+    },
+    "formula": "E = (raw0*c0 + raw1*c1 + c2*1000 + c3*100) / 1000",
+    "coeffsUsed": [
+      40,
+      39,
+      34,
+      21
+    ],
+    "driftReservedIgnored": [
+      5,
+      7,
+      8,
+      0
+    ],
+    "indication": 364.676,
+    "precision": {
+      "key": "legacy-fixed",
+      "label": "旧定长布局精度（无温漂分段，宽限）",
+      "tolerancePct": 0.8,
+      "piecewise": false
+    },
+    "note": "按旧定长固件的实际换算原值重算；旧布局不做温漂分段修正。"
+  },
+  "receipt": {
+    "receiptId": "RCPT-17-R17",
+    "kind": "workstation-received-old-params-and-raw",
+    "at": 29,
+    "board": 17,
+    "calId": "CAL-17-L1-G2",
+    "pageSha256": "11e30ecdb8d5f6c39bee55c15325da656fd8d5e826df0038d66515aaeb1470bd",
+    "decodedCoeffs": [
+      40,
+      39,
+      34,
+      21,
+      5,
+      7,
+      8,
+      0
+    ],
+    "report": {
+      "id": 17,
+      "temperature": 22,
+      "raw": [
+        4096,
+        4224
+      ],
+      "reportAt": 29
+    },
+    "seal": "b2f8f0172cc247903e264cc4115dffa66105b40fc681290e676c737824301739"
+  },
+  "witnessVerify": null,
+  "cutEvidence": {
+    "page": 2,
+    "cutAfter": 7,
+    "framePrefixHex": "11020314120e0a",
+    "actualPageAfterPowerOnHex": "11020314120e0affffffffffffffffff",
+    "writeReply": {
+      "id": 11,
+      "boot": 1,
+      "tick": 0,
+      "ok": true,
+      "written": 7,
+      "powered": false
+    },
+    "bootIdAfterPowerOn": 2,
+    "selection": {
+      "selected": "v1",
+      "layout": 1,
+      "generation": 2,
+      "board": 17,
+      "activeSegments": 0,
+      "sourcePages": [
+        0
+      ],
+      "incompleteV2": [],
+      "rejected": [
+        {
+          "choice": "v2",
+          "page": 1,
+          "reason": "invalid-or-partial-frame:crc-mismatch+bad-segment-count+segment-index-out-of-range+bad-temperature-range+bad-precision-class+bad-flags",
+          "header": {
+            "board": 17,
+            "layout": 2,
+            "generation": 3,
+            "coeffs": [
+              20,
+              18,
+              14,
+              10
+            ]
+          }
+        },
+        {
+          "choice": "v2",
+          "page": 2,
+          "reason": "invalid-or-partial-frame:crc-mismatch+bad-segment-count+segment-index-out-of-range+bad-temperature-range+bad-precision-class+bad-flags",
+          "header": {
+            "board": 17,
+            "layout": 2,
+            "generation": 3,
+            "coeffs": [
+              20,
+              18,
+              14,
+              10
+            ]
+          }
+        }
+      ]
+    },
+    "registerReadback": {
+      "layout": 1,
+      "active": 0
+    }
+  },
+  "ledger": {
+    "chain": "sha256-hash-chain",
+    "genesis": "0000000000000000000000000000000000000000000000000000000000000000",
+    "count": 21,
+    "entries": [
+      {
+        "seq": 1,
+        "at": null,
+        "board": 17,
+        "kind": "step",
+        "payload": {
+          "phase": "boot",
+          "title": "首次上电读回与选表寄存器",
+          "detail": {
+            "bootId": 1,
+            "inspect": {
+              "powered": true,
+              "flash": 64,
+              "wear": []
+            },
+            "selection": {
+              "selected": "v1",
+              "layout": 1,
+              "generation": 2,
+              "board": 17,
+              "activeSegments": 0,
+              "sourcePages": [
+                0
+              ],
+              "incompleteV2": [],
+              "rejected": [
+                {
+                  "choice": "v2",
+                  "page": 1,
+                  "reason": "invalid-or-partial-frame:crc-mismatch+bad-segment-count+segment-index-out-of-range+bad-temperature-range+bad-precision-class+bad-flags",
+                  "header": {
+                    "board": 17,
+                    "layout": 2,
+                    "generation": 3,
+                    "coeffs": [
+                      20,
+                      18,
+                      14,
+                      10
+                    ]
+                  }
+                }
+              ]
+            },
+            "registerReadback": {
+              "layout": 1,
+              "active": 0,
+              "board": 17
+            },
+            "boardRegisterAtBoot": 17
+          }
+        },
+        "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+        "hash": "94b4de725ac48ee9411459801825ba7dc6891adaf770dd0e5356c11c3a6d6bfc"
+      },
+      {
+        "seq": 2,
+        "at": null,
+        "board": 17,
+        "kind": "step",
+        "payload": {
+          "phase": "shift-reconcile",
+          "title": "班次工单与本战役动作对账（old-report / new-cal / fresh）",
+          "detail": {
+            "requests": [
+              {
+                "id": "old-report",
+                "at": 16
+              },
+              {
+                "id": "new-cal",
+                "at": 19
+              },
+              {
+                "id": "fresh",
+                "at": 44
+              }
+            ],
+            "mapping": {
+              "old-report": "报告 #17 由 CAL-17-L1-G2 原值重解释并归档（见 trace）",
+              "new-cal": "新布局 G3 两段写入区域 [2,3]，生效时刻 49 ≤ deadline 53",
+              "fresh": "T=41 先在残表窗口登记缺口，迁移重启后由段1 按新精度办理合格"
+            },
+            "receiverBeforeHandling": {
+              "id": 17,
+              "receivedCoefficients": false
+            },
+            "tornEvent": {
+              "at": 11,
+              "device": "eeprom",
+              "fields": {
+                "page": 1,
+                "written": 7,
+                "power": 0
+              }
+            },
+            "bootNewEvent": {
+              "at": 49,
+              "device": "boot",
+              "fields": {
+                "active": 2,
+                "layout": 2
+              }
+            }
+          }
+        },
+        "prevHash": "94b4de725ac48ee9411459801825ba7dc6891adaf770dd0e5356c11c3a6d6bfc",
+        "hash": "6ff6fc47520648ce3125336f64831c61141f077648a13aa7d17b75f236cafc1b"
+      },
+      {
+        "seq": 3,
+        "at": 17,
+        "board": 17,
+        "kind": "calibration-record",
+        "payload": {
+          "calRecord": {
+            "calId": "CAL-17-L1-G2",
+            "board": 17,
+            "layout": 1,
+            "generation": 2,
+            "scope": [
+              18,
+              30
+            ],
+            "effectiveAt": 17,
+            "reportRef": {
+              "id": 17,
+              "reportAt": 29
+            },
+            "source": {
+              "page": 0,
+              "offset": 0,
+              "length": 16,
+              "sha256": "11e30ecdb8d5f6c39bee55c15325da656fd8d5e826df0038d66515aaeb1470bd",
+              "bytesHex": "1101022827221505070800000b0c0d0e"
+            },
+            "coeffs": [
+              40,
+              39,
+              34,
+              21,
+              5,
+              7,
+              8,
+              0
+            ]
+          },
+          "interpretation": {
+            "reportId": 17,
+            "board": 17,
+            "temperature": 22,
+            "raw": [
+              4096,
+              4224
+            ],
+            "reportAt": 29,
+            "calibration": {
+              "calId": "CAL-17-L1-G2",
+              "board": 17,
+              "layout": 1,
+              "generation": 2,
+              "scope": [
+                18,
+                30
+              ],
+              "effectiveAt": 17,
+              "sourcePage": 0,
+              "sourcePageSha256": "11e30ecdb8d5f6c39bee55c15325da656fd8d5e826df0038d66515aaeb1470bd"
+            },
+            "formula": "E = (raw0*c0 + raw1*c1 + c2*1000 + c3*100) / 1000",
+            "coeffsUsed": [
+              40,
+              39,
+              34,
+              21
+            ],
+            "driftReservedIgnored": [
+              5,
+              7,
+              8,
+              0
+            ],
+            "indication": 364.676,
+            "precision": {
+              "key": "legacy-fixed",
+              "label": "旧定长布局精度（无温漂分段，宽限）",
+              "tolerancePct": 0.8,
+              "piecewise": false
+            },
+            "note": "按旧定长固件的实际换算原值重算；旧布局不做温漂分段修正。"
+          }
+        },
+        "prevHash": "6ff6fc47520648ce3125336f64831c61141f077648a13aa7d17b75f236cafc1b",
+        "hash": "62afc83462c65843604cbe3fa118120d26440fc1dce33ebc7d45b6cb99254873"
+      },
+      {
+        "seq": 4,
+        "at": null,
+        "board": 17,
+        "kind": "step",
+        "payload": {
+          "phase": "old-report",
+          "title": "旧报告 #17 按当时校准原值重新解释",
+          "detail": {
+            "reportId": 17,
+            "reportAt": 29,
+            "effectiveAt": 17,
+            "calId": "CAL-17-L1-G2",
+            "page": 0,
+            "pageSha256": "11e30ecdb8d5f6c39bee55c15325da656fd8d5e826df0038d66515aaeb1470bd",
+            "pageHex": "1101022827221505070800000b0c0d0e",
+            "decodedCoeffs": [
+              40,
+              39,
+              34,
+              21,
+              5,
+              7,
+              8,
+              0
+            ],
+            "indication": 364.676,
+            "precision": "旧定长布局精度（无温漂分段，宽限）"
+          }
+        },
+        "prevHash": "62afc83462c65843604cbe3fa118120d26440fc1dce33ebc7d45b6cb99254873",
+        "hash": "d115c2587f257e44f9566382e175898ee4bee6ed84c5888b109bddadc341ec40"
+      },
+      {
+        "seq": 5,
+        "at": 29,
+        "board": 17,
+        "kind": "old-params-receipt",
+        "payload": {
+          "receiptId": "RCPT-17-R17",
+          "kind": "workstation-received-old-params-and-raw",
+          "at": 29,
+          "board": 17,
+          "calId": "CAL-17-L1-G2",
+          "pageSha256": "11e30ecdb8d5f6c39bee55c15325da656fd8d5e826df0038d66515aaeb1470bd",
+          "decodedCoeffs": [
+            40,
+            39,
+            34,
+            21,
+            5,
+            7,
+            8,
+            0
+          ],
+          "report": {
+            "id": 17,
+            "temperature": 22,
+            "raw": [
+              4096,
+              4224
+            ],
+            "reportAt": 29
+          },
+          "seal": "b2f8f0172cc247903e264cc4115dffa66105b40fc681290e676c737824301739"
+        },
+        "prevHash": "d115c2587f257e44f9566382e175898ee4bee6ed84c5888b109bddadc341ec40",
+        "hash": "ae81780ef3b9348740e36e98173990bd5719b7a1c6f9306cf5492f2b80e81866"
+      },
+      {
+        "seq": 6,
+        "at": 30,
+        "board": 17,
+        "kind": "release-old-table",
+        "payload": {
+          "calId": "CAL-17-L1-G2",
+          "released": true,
+          "basis": [
+            "live-board-page-read-16-bytes",
+            "old-report-raw-received",
+            "content-addressed-receipt"
+          ],
+          "devicePageAction": "P0 不擦除不重写（endurance 剩余 0 且作为历史校准物证保留）；释放的是办理锁定与旧表当前生效资格"
+        },
+        "prevHash": "ae81780ef3b9348740e36e98173990bd5719b7a1c6f9306cf5492f2b80e81866",
+        "hash": "f7411d661a16dd7002c764900a6bac19e635aec44346dcae17564a62efd21721"
+      },
+      {
+        "seq": 7,
+        "at": null,
+        "board": 17,
+        "kind": "step",
+        "payload": {
+          "phase": "arrangement-release",
+          "title": "安排一：真实接收旧参数与原始读数后释放旧表办理锁定",
+          "detail": {
+            "receiptId": "RCPT-17-R17",
+            "seal": "b2f8f0172cc247903e264cc4115dffa66105b40fc681290e676c737824301739"
+          }
+        },
+        "prevHash": "f7411d661a16dd7002c764900a6bac19e635aec44346dcae17564a62efd21721",
+        "hash": "3fd5b4e0d31fc27ee9c6189d8cbf10d264b24f60904de11647338e331e1b56d8"
+      },
+      {
+        "seq": 8,
+        "at": null,
+        "board": 17,
+        "kind": "step",
+        "payload": {
+          "phase": "recovery-cut",
+          "title": "真实掉电：P2 段帧只写 7 字节后停电，重启确认残页不完整并回退旧表",
+          "detail": {
+            "page": 2,
+            "cutAfter": 7,
+            "framePrefixHex": "11020314120e0a",
+            "actualPageAfterPowerOnHex": "11020314120e0affffffffffffffffff",
+            "writeReply": {
+              "id": 11,
+              "boot": 1,
+              "tick": 0,
+              "ok": true,
+              "written": 7,
+              "powered": false
+            },
+            "bootIdAfterPowerOn": 2,
+            "selection": {
+              "selected": "v1",
+              "layout": 1,
+              "generation": 2,
+              "board": 17,
+              "activeSegments": 0,
+              "sourcePages": [
+                0
+              ],
+              "incompleteV2": [],
+              "rejected": [
+                {
+                  "choice": "v2",
+                  "page": 1,
+                  "reason": "invalid-or-partial-frame:crc-mismatch+bad-segment-count+segment-index-out-of-range+bad-temperature-range+bad-precision-class+bad-flags",
+                  "header": {
+                    "board": 17,
+                    "layout": 2,
+                    "generation": 3,
+                    "coeffs": [
+                      20,
+                      18,
+                      14,
+                      10
+                    ]
+                  }
+                },
+                {
+                  "choice": "v2",
+                  "page": 2,
+                  "reason": "invalid-or-partial-frame:crc-mismatch+bad-segment-count+segment-index-out-of-range+bad-temperature-range+bad-precision-class+bad-flags",
+                  "header": {
+                    "board": 17,
+                    "layout": 2,
+                    "generation": 3,
+                    "coeffs": [
+                      20,
+                      18,
+                      14,
+                      10
+                    ]
+                  }
+                }
+              ]
+            },
+            "registerReadback": {
+              "layout": 1,
+              "active": 0
+            }
+          }
+        },
+        "prevHash": "3fd5b4e0d31fc27ee9c6189d8cbf10d264b24f60904de11647338e331e1b56d8",
+        "hash": "6d6433011a63b39e1eed0f93e1f43a9324770f660f94d0b865b7161f6b5fa57f"
+      },
+      {
+        "seq": 9,
+        "at": 24,
+        "board": 17,
+        "kind": "intake",
+        "payload": {
+          "id": "intake-low-t22",
+          "at": 24,
+          "temperature": 22,
+          "raw": [
+            4100,
+            4200
+          ],
+          "intakeDisposition": "accepted-old",
+          "status": "accepted-under-old-layout",
+          "qualified": true,
+          "layout": 1,
+          "generation": 2,
+          "scope": [
+            18,
+            30
+          ],
+          "indication": 363.9,
+          "precision": {
+            "key": "legacy-fixed",
+            "label": "旧定长布局精度（无温漂分段，宽限）",
+            "tolerancePct": 0.8,
+            "piecewise": false
+          },
+          "reason": "新表未完整生效；温度 22℃ 在旧仪表可证实范围 [18,30] 内，按旧校准接收"
+        },
+        "prevHash": "6d6433011a63b39e1eed0f93e1f43a9324770f660f94d0b865b7161f6b5fa57f",
+        "hash": "ec7b82648f9b06aed3989d38108530423db6df41b895c162f1b76f44c34260bb"
+      },
+      {
+        "seq": 10,
+        "at": null,
+        "board": 17,
+        "kind": "step",
+        "payload": {
+          "phase": "intake-broken-window",
+          "title": "新表未生效时接收 intake-low-t22（T=22）",
+          "detail": {
+            "id": "intake-low-t22",
+            "disposition": "accepted-old",
+            "reason": "新表未完整生效；温度 22℃ 在旧仪表可证实范围 [18,30] 内，按旧校准接收",
+            "indication": 363.9,
+            "gap": null
+          }
+        },
+        "prevHash": "ec7b82648f9b06aed3989d38108530423db6df41b895c162f1b76f44c34260bb",
+        "hash": "84ed1486013f0f52746ab4c8822119c7f821ad407d8d6a375a29e71af5d1f634"
+      },
+      {
+        "seq": 11,
+        "at": 44,
+        "board": 17,
+        "kind": "intake",
+        "payload": {
+          "id": "fresh-broken",
+          "at": 44,
+          "temperature": 41,
+          "raw": [
+            4210,
+            4320
+          ],
+          "intakeDisposition": "gap",
+          "status": "unprovable-segment-gap",
+          "qualified": false,
+          "segmentHint": 1,
+          "reason": "新分段表未完整/上电未选择 v2，且温度 41℃ 属于独立温漂段 1 [35,53]，旧表范围 [18,30] 不能证实该段",
+          "gap": {
+            "kind": "independent-temperature-segment",
+            "temperature": 41,
+            "segmentIndex": 1,
+            "requiredLayout": 2,
+            "resolution": "新表两页系数完整写入并重启选择 v2 后，对同一请求重新办理测量资格"
+          }
+        },
+        "prevHash": "84ed1486013f0f52746ab4c8822119c7f821ad407d8d6a375a29e71af5d1f634",
+        "hash": "c407adbb5597eb83bc3d5aa88c167e397e2afc24bd87602af036bd877b4d65e4"
+      },
+      {
+        "seq": 12,
+        "at": null,
+        "board": 17,
+        "kind": "step",
+        "payload": {
+          "phase": "intake-broken-window",
+          "title": "新表未生效时接收 fresh-broken（T=41）",
+          "detail": {
+            "id": "fresh-broken",
+            "disposition": "gap",
+            "reason": "新分段表未完整/上电未选择 v2，且温度 41℃ 属于独立温漂段 1 [35,53]，旧表范围 [18,30] 不能证实该段",
+            "indication": null,
+            "gap": {
+              "kind": "independent-temperature-segment",
+              "temperature": 41,
+              "segmentIndex": 1,
+              "requiredLayout": 2,
+              "resolution": "新表两页系数完整写入并重启选择 v2 后，对同一请求重新办理测量资格"
+            }
+          }
+        },
+        "prevHash": "c407adbb5597eb83bc3d5aa88c167e397e2afc24bd87602af036bd877b4d65e4",
+        "hash": "b870068275405d44268aa8b39426fb20c30c0c36efca6ef0a42324f8c9d0e121"
+      },
+      {
+        "seq": 13,
+        "at": 49,
+        "board": 17,
+        "kind": "eeprom-write",
+        "payload": {
+          "op": "write-v2-segment",
+          "segmentIndex": 0,
+          "page": 2,
+          "sha256": "957acd5fd64b1430446c7b170461e92728f4162e574ff576ad74e05b700ea931"
+        },
+        "prevHash": "b870068275405d44268aa8b39426fb20c30c0c36efca6ef0a42324f8c9d0e121",
+        "hash": "f3095e76a7835ca1738677c138112db306840c5b46406816d57bb1f21df6d953"
+      },
+      {
+        "seq": 14,
+        "at": 49,
+        "board": 17,
+        "kind": "eeprom-write",
+        "payload": {
+          "op": "write-v2-segment",
+          "segmentIndex": 1,
+          "page": 3,
+          "sha256": "106c678becf043d04df75739515dc16e2de3d786ed2e5a0302d217c8e748d4fa"
+        },
+        "prevHash": "f3095e76a7835ca1738677c138112db306840c5b46406816d57bb1f21df6d953",
+        "hash": "c468c406089bdfc210371f30523c8ed9602c0dd0d94c200174c0ac5eae91627b"
+      },
+      {
+        "seq": 15,
+        "at": 49,
+        "board": 17,
+        "kind": "calibration-activation",
+        "payload": {
+          "newCalRecord": {
+            "calId": "CAL-17-L2-G3",
+            "board": 17,
+            "layout": 2,
+            "generation": 3,
+            "scope": {
+              "kind": "piecewise",
+              "segments": [
+                {
+                  "index": 0,
+                  "range": [
+                    18,
+                    34
+                  ]
+                },
+                {
+                  "index": 1,
+                  "range": [
+                    35,
+                    53
+                  ]
+                }
+              ]
+            },
+            "effectiveAt": 49,
+            "source": {
+              "pages": [
+                2,
+                3
+              ],
+              "pageSize": 16
+            }
+          },
+          "bootId": 3,
+          "registerReadback": {
+            "layout": 2,
+            "active": 2,
+            "board": 17
+          },
+          "selection": {
+            "selected": "v2",
+            "layout": 2,
+            "generation": 3,
+            "board": 17,
+            "activeSegments": 2,
+            "sourcePages": [
+              2,
+              3
+            ],
+            "incompleteV2": [],
+            "rejected": [
+              {
+                "choice": "v2",
+                "page": 1,
+                "reason": "invalid-or-partial-frame:crc-mismatch+bad-segment-count+segment-index-out-of-range+bad-temperature-range+bad-precision-class+bad-flags",
+                "header": {
+                  "board": 17,
+                  "layout": 2,
+                  "generation": 3,
+                  "coeffs": [
+                    20,
+                    18,
+                    14,
+                    10
+                  ]
+                }
+              }
+            ]
+          },
+          "wear": [
+            [
+              2,
+              2
+            ],
+            [
+              3,
+              1
+            ]
+          ]
+        },
+        "prevHash": "c468c406089bdfc210371f30523c8ed9602c0dd0d94c200174c0ac5eae91627b",
+        "hash": "9bc7f5eb246dbe27f71df59c7fc360c97844ad060b6dd38193693e116905edf1"
+      },
+      {
+        "seq": 16,
+        "at": null,
+        "board": 17,
+        "kind": "step",
+        "payload": {
+          "phase": "boot-new",
+          "title": "重启后上电选择新分段布局：layout=2 active=2（boot#3）",
+          "detail": {
+            "bootId": 3,
+            "selection": {
+              "selected": "v2",
+              "layout": 2,
+              "generation": 3,
+              "board": 17,
+              "activeSegments": 2,
+              "sourcePages": [
+                2,
+                3
+              ],
+              "incompleteV2": [],
+              "rejected": [
+                {
+                  "choice": "v2",
+                  "page": 1,
+                  "reason": "invalid-or-partial-frame:crc-mismatch+bad-segment-count+segment-index-out-of-range+bad-temperature-range+bad-precision-class+bad-flags",
+                  "header": {
+                    "board": 17,
+                    "layout": 2,
+                    "generation": 3,
+                    "coeffs": [
+                      20,
+                      18,
+                      14,
+                      10
+                    ]
+                  }
+                }
+              ]
+            },
+            "registerReadback": {
+              "layout": 2,
+              "active": 2,
+              "board": 17
+            },
+            "wear": [
+              [
+                2,
+                2
+              ],
+              [
+                3,
+                1
+              ]
+            ],
+            "migrationWrites": [
+              {
+                "segmentIndex": 0,
+                "page": 2,
+                "bytesHex": "11020314120e0a0002122202310000ad",
+                "writeReply": {
+                  "written": 16,
+                  "powered": true
+                },
+                "readbackSha256": "957acd5fd64b1430446c7b170461e92728f4162e574ff576ad74e05b700ea931"
+              },
+              {
+                "segmentIndex": 1,
+                "page": 3,
+                "bytesHex": "110203060704090102233502310000de",
+                "writeReply": {
+                  "written": 16,
+                  "powered": true
+                },
+                "readbackSha256": "106c678becf043d04df75739515dc16e2de3d786ed2e5a0302d217c8e748d4fa"
+              }
+            ],
+            "planner": {
+              "feasible": true,
+              "allocations": [
+                {
+                  "segment": 0,
+                  "page": 2,
+                  "action": "overwrite-torn-prefix-in-place",
+                  "programOps": 1,
+                  "remainingBefore": 13
+                },
+                {
+                  "segment": 1,
+                  "page": 3,
+                  "action": "program-blank-page",
+                  "programOps": 1,
+                  "remainingBefore": 1
+                }
+              ],
+              "conflicts": [],
+              "statement": "新表 2 段可落入区域 [2,3]"
+            }
+          }
+        },
+        "prevHash": "9bc7f5eb246dbe27f71df59c7fc360c97844ad060b6dd38193693e116905edf1",
+        "hash": "ab9cde6a1abd8d05327f279ecfc8fb632cd93597bd2c6adb3dbf328413d27f12"
+      },
+      {
+        "seq": 17,
+        "at": 45,
+        "board": 17,
+        "kind": "measurement-qualified",
+        "payload": {
+          "id": "fresh-live",
+          "requestId": "fresh",
+          "at": 45,
+          "board": 17,
+          "temperature": 41,
+          "raw": [
+            4210,
+            4320
+          ],
+          "status": "qualified-new-segment",
+          "qualified": true,
+          "layout": 2,
+          "segmentIndex": 1,
+          "segmentLabel": "高温漂移段",
+          "segmentRange": [
+            35,
+            53
+          ],
+          "coeffsUsed": [
+            6,
+            7,
+            4,
+            9
+          ],
+          "indication": 60.4,
+          "reference": 60.4,
+          "gate": {
+            "pass": true,
+            "errorPct": 0,
+            "tolerancePct": 0.2,
+            "precisionClass": 2
+          },
+          "precision": {
+            "key": "segmented-drift",
+            "label": "新分段温漂精度（逐段修正，严限）",
+            "tolerancePct": 0.2,
+            "piecewise": true
+          },
+          "policy": "requiresPiecewise=true：必须记录温漂段并按新分段精度判定"
+        },
+        "prevHash": "ab9cde6a1abd8d05327f279ecfc8fb632cd93597bd2c6adb3dbf328413d27f12",
+        "hash": "ed7f47bafb4fda938db20b027f516ad61cd685d22a3e5130c641cacad6e4bda8"
+      },
+      {
+        "seq": 18,
+        "at": null,
+        "board": 17,
+        "kind": "step",
+        "payload": {
+          "phase": "measurement-new",
+          "title": "新版测量 fresh-live（T=41℃）使用段1 按新精度判定通过",
+          "detail": {
+            "id": "fresh-live",
+            "requestId": "fresh",
+            "segmentIndex": 1,
+            "segmentRange": [
+              35,
+              53
+            ],
+            "indication": 60.4,
+            "reference": 60.4,
+            "errorPct": 0,
+            "tolerancePct": 0.2,
+            "policy": "requiresPiecewise=true：必须记录温漂段并按新分段精度判定"
+          }
+        },
+        "prevHash": "ed7f47bafb4fda938db20b027f516ad61cd685d22a3e5130c641cacad6e4bda8",
+        "hash": "a0e06fc1ff94022eaca8de1de85def74f1239984165efecf2140e2d8ed54165b"
+      },
+      {
+        "seq": 19,
+        "at": null,
+        "board": 17,
+        "kind": "specimen-dossier",
+        "payload": {
+          "specimen": "SP-09",
+          "merge": {
+            "mergeable": false,
+            "mergedMeasurement": null,
+            "reason": "multi-observation-series+cross-layout-or-calibration-change+cross-temperature-drift-segments+contains-unprovable-gap",
+            "distinctCalibrations": [
+              "1|2|-",
+              "2|3|0"
+            ],
+            "temperatures": [
+              24,
+              41,
+              19
+            ],
+            "rule": "同一试件跨温漂段且换表/换校准的观测只能分段列示，不得拼接为一次完整有效测量"
+          },
+          "entries": [
+            {
+              "obsId": "SP09-A",
+              "at": 22,
+              "temperature": 24,
+              "calRef": "CAL-17-L1-G2",
+              "segmentIndex": null,
+              "disposition": "accepted-old"
+            },
+            {
+              "obsId": "SP09-B",
+              "at": 44,
+              "temperature": 41,
+              "calRef": "CAL-17-L1-G2",
+              "segmentIndex": null,
+              "disposition": "gap"
+            },
+            {
+              "obsId": "SP09-C",
+              "at": 46,
+              "temperature": 19,
+              "calRef": "CAL-17-L2-G3",
+              "segmentIndex": 0,
+              "disposition": "qualified-new-segment"
+            }
+          ]
+        },
+        "prevHash": "a0e06fc1ff94022eaca8de1de85def74f1239984165efecf2140e2d8ed54165b",
+        "hash": "0e33815ea82862f16579165ceb167daad68857fb270ccce312371cdc188973f8"
+      },
+      {
+        "seq": 20,
+        "at": null,
+        "board": 17,
+        "kind": "step",
+        "payload": {
+          "phase": "specimen-dossier",
+          "title": "试件 SP-09 的跨段观测分段列示，拒绝拼接为一次完整测量",
+          "detail": {
+            "merge": {
+              "mergeable": false,
+              "mergedMeasurement": null,
+              "reason": "multi-observation-series+cross-layout-or-calibration-change+cross-temperature-drift-segments+contains-unprovable-gap",
+              "distinctCalibrations": [
+                "1|2|-",
+                "2|3|0"
+              ],
+              "temperatures": [
+                24,
+                41,
+                19
+              ],
+              "rule": "同一试件跨温漂段且换表/换校准的观测只能分段列示，不得拼接为一次完整有效测量"
+            },
+            "gapCount": 1
+          }
+        },
+        "prevHash": "0e33815ea82862f16579165ceb167daad68857fb270ccce312371cdc188973f8",
+        "hash": "7cdb45602f81d66e1bc861ffe19193f108d7b4f4f4b6f8a74638fd60b644e5f3"
+      },
+      {
+        "seq": 21,
+        "at": 29,
+        "board": 17,
+        "kind": "traceability",
+        "payload": {
+          "reportId": 17,
+          "board": 17,
+          "reportAt": 29,
+          "effectiveAt": 17,
+          "calId": "CAL-17-L1-G2",
+          "layout": 1,
+          "generation": 2,
+          "scope": [
+            18,
+            30
+          ],
+          "sourcePage": 0,
+          "sourcePageSha256": "11e30ecdb8d5f6c39bee55c15325da656fd8d5e826df0038d66515aaeb1470bd",
+          "decodedCoeffs": [
+            40,
+            39,
+            34,
+            21,
+            5,
+            7,
+            8,
+            0
+          ],
+          "reinterpretedIndication": 364.676,
+          "initialBootSelection": {
+            "selected": "v1",
+            "layout": 1,
+            "generation": 2,
+            "board": 17,
+            "activeSegments": 0,
+            "sourcePages": [
+              0
+            ],
+            "incompleteV2": [],
+            "rejected": [
+              {
+                "choice": "v2",
+                "page": 1,
+                "reason": "invalid-or-partial-frame:crc-mismatch+bad-segment-count+segment-index-out-of-range+bad-temperature-range+bad-precision-class+bad-flags",
+                "header": {
+                  "board": 17,
+                  "layout": 2,
+                  "generation": 3,
+                  "coeffs": [
+                    20,
+                    18,
+                    14,
+                    10
+                  ]
+                }
+              }
+            ]
+          },
+          "finalBootSelection": {
+            "selected": "v2",
+            "layout": 2,
+            "generation": 3,
+            "board": 17,
+            "activeSegments": 2,
+            "sourcePages": [
+              2,
+              3
+            ],
+            "incompleteV2": [],
+            "rejected": [
+              {
+                "choice": "v2",
+                "page": 1,
+                "reason": "invalid-or-partial-frame:crc-mismatch+bad-segment-count+segment-index-out-of-range+bad-temperature-range+bad-precision-class+bad-flags",
+                "header": {
+                  "board": 17,
+                  "layout": 2,
+                  "generation": 3,
+                  "coeffs": [
+                    20,
+                    18,
+                    14,
+                    10
+                  ]
+                }
+              }
+            ]
+          },
+          "arrangement": "release",
+          "witnessPath": null,
+          "receiptId": "RCPT-17-R17"
+        },
+        "prevHash": "7cdb45602f81d66e1bc861ffe19193f108d7b4f4f4b6f8a74638fd60b644e5f3",
+        "hash": "44b91f2293158e32949a0aa3a9cf2f3323effaf91bc4dd5ad34c44101c4c40ef"
+      }
+    ]
+  }
+}
